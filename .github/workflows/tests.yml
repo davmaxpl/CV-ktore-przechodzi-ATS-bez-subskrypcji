@@ -23,7 +23,12 @@ jobs:
       - run: npm run test:browser
       - name: Audyt bezpieczeństwa npm
         if: always() && steps.npm_install.outcome == 'success'
-        run: npm audit --audit-level=high --json > npm-audit.json
+        run: |
+          set +e
+          npm audit --audit-level=high --json > npm-audit.json
+          result=$?
+          cat npm-audit.json
+          exit "$result"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -34,3 +39,18 @@ jobs:
             npm-audit.json
             package-lock.json
           if-no-files-found: warn
+      - name: Przygotuj pakiet SEOhost po zaliczeniu kontroli
+        if: success()
+        run: |
+          cp -a dist seohost-site
+          rm seohost-site/_headers
+          cp deployment/seohost.htaccess seohost-site/.htaccess
+          cd seohost-site
+          zip -r ../SkuteczneCV_v1.1_SEOhost.zip .
+      - name: Udostępnij pakiet SEOhost
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SkuteczneCV_v1.1_SEOhost
+          path: SkuteczneCV_v1.1_SEOhost.zip
+          if-no-files-found: error

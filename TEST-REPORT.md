@@ -26,3 +26,7 @@ Nie wykonano npm test ani testów przeglądarkowych lokalnie: środowisko nie mo
 Przebieg 46735018106: npm install OK, npm test 8/8, build OK. Grafiki: 653212 B (oryginały 1436740 B, ok. 54,5% redukcji). Netlify Deploy Preview: success. Instalacja przeglądarek zakończyła się błędem: Ubuntu 26.04 nie jest obsługiwane przez Playwright 1.51.1. Testy przeglądarkowe pominięto. npm zgłosił 3 podatności high bez szczegółowej listy.
 
 Korekta: runner przypięty do Ubuntu 24.04, Playwright zaktualizowany do 1.58.2 (zawiera poprawkę CVE-2025-59288), dodano audyt npm i artefakty lockfile oraz raportu. Weryfikacja nowego commitu oczekuje na CI. Nie obniżono wymagań testów i nie zmieniono wyglądu strony. Brak scalenia z main.
+
+## Wyniki commitu d8573d7
+
+Przebieg 46737505408: instalacja przeglądarek OK, 23/27 Playwright, 4 błędy: Chromium FAQ bez JS timeout, kontrast axe w trzech silnikach. Audyt: 1 high; JSON nie był widoczny w logach. Zmieniono odcienie tekstu dla kontrastu, usunięto przejście koloru tła nagłówka i płynne przewijanie bez JS. sharp 0.35.6 zastępuje 0.33.5 ze względu na opublikowane advisories (https://github.com/lovell/sharp/security/advisories/GHSA-wq5f-xc86-pv6w). Dokładny wynik audytu będzie widoczny w kolejnych logach. Dodano generowanie pakietu SEOhost tylko po sukcesie wszystkich kontroli. Nie scalono main.

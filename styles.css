@@ -1702,3 +1702,14 @@ html:not(.theme-ready) .theme-switcher { display: none; }
   .reveal.pending { opacity: 1; transform: none; transition: none; }
   .faq-chevron { transition: none; }
 }
+
+/* v1.1: poprawki kontrastu WCAG i przewijania bez JS */
+html:not(.menu-ready) { scroll-behavior: auto; }
+:root { --ink-500: #556979; }
+[data-theme="dark"] { --ink-500: #8fa8ba; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink-500: #8fa8ba; } }
+.hero-copy h1 .hl, .benefit-card .benefit-kicker { color: #087ba4; }
+[data-theme="dark"] .hero-copy h1 .hl, [data-theme="dark"] .benefit-card .benefit-kicker { color: #38bdf8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-copy h1 .hl, :root:not([data-theme="light"]) .benefit-card .benefit-kicker { color: #38bdf8; } }
+.site-header { background: var(--bg-hero); transition: border-color .25s ease, box-shadow .25s ease; }
+@media (prefers-reduced-motion: reduce) { .site-header, .nav-links a, .theme-btn, .theme-btn::after { transition: none; } }
