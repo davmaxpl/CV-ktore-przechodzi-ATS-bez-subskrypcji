@@ -1,0 +1,11 @@
+# v1.1.0 (kandydat do wydania)
+
+- Linki zakupu i podglądu działają bez JS, FAQ używa details/summary.
+- Podgląd używa natywnego dialog, obsługuje Escape i powrót fokusu.
+- Klawiatura, motyw, fallback menu i animacji, ograniczenie zaufanych URL.
+- CSP i nagłówki, osobny katalog dist, optymalizacja grafik podczas budowania.
+- Testy statyczne i Playwright/axe oraz dokumentacja publikacji.
+
+## Weryfikacja
+
+Kontrole statyczne wykonane przez integrację GitHub; pełne testy Node, kompresja i testy przeglądarkowe wymagają instalacji zależności. Raport CI po uruchomieniu jest źródłem prawdy o wynikach. Nie wykonano transakcji ani publikacji. Google Fonts nadal zewnętrzne (brak zweryfikowanych lokalnych plików fontu); brak wygenerowanego lockfile do czasu instalacji zależności. Zrzuty referencyjne main i ocena czytelności WebP, pomiary Lighthouse, weryfikacja sprzedawcy i checkoutu pozostają wymaganiami przed scaleniem. Nie obniżać jakości podglądów tylko dla osiągnięcia 700 kB.
