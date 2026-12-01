@@ -685,25 +685,6 @@
     </div>
   </dialog>
 
-  <!-- ==================== MODAL 2: TRYB DEMO PRZYCISKU KUP TERAZ (GDY BRAK LINKU DO KOSZYKA) ==================== -->
-  <dialog class="modal-backdrop" id="demoCheckoutModal" aria-labelledby="demoModalTitle">
-    <div class="modal-dialog">
-      <button class="modal-close" type="button" data-close-modal aria-label="Zamknij komunikat">×</button>
-      <h3 id="demoModalTitle">Tryb demonstracyjny — brak podłączonego linku płatności</h3>
-      <p>
-        Przycisk <strong>„Kup teraz”</strong> działa poprawnie, ale nie wkleiłeś/aś jeszcze linku do koszyka (np. z <strong>Naffy</strong> lub <strong>Easycart</strong>). Zgodnie z zasadami bezpieczeństwa strona nie symuluje fałszywego zakupu ani nie udostępnia pełnego PDF publicznie.
-      </p>
-      <p><strong>Jak podłączyć sprzedaż w 30 sekund:</strong></p>
-      <div class="modal-code">// Otwórz plik: strona-sprzedazowa/config.js
-checkoutUrl: "https://www.naffy.io/twoja-marka/cv-ats",
-priceText: "49 zł",</div>
-      <p class="u-v11-12">
-        Po wklejeniu linku kliknięcie przycisku „Kup teraz” automatycznie przekieruje klienta do bezpiecznej bramki płatności i automatycznej wysyłki plików PDF + 5× DOCX.
-      </p>
-      <button class="btn btn-primary btn-sm" type="button" data-close-modal>Rozumiem, zamknij</button>
-    </div>
-  </dialog>
-
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
 </body>
