@@ -8,17 +8,22 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install
+      - name: Instalacja zależności
+        id: npm_install
+        run: npm install
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
+      - name: Audyt bezpieczeństwa npm
+        if: always() && steps.npm_install.outcome == 'success'
+        run: npm audit --audit-level=high --json > npm-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -26,4 +31,6 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            npm-audit.json
+            package-lock.json
           if-no-files-found: warn
