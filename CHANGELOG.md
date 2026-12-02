@@ -9,3 +9,7 @@
 ## Weryfikacja
 
 Kontrole statyczne wykonane przez integrację GitHub; pełne testy Node, kompresja i testy przeglądarkowe wymagają instalacji zależności. Raport CI po uruchomieniu jest źródłem prawdy o wynikach. Nie wykonano transakcji ani publikacji. Google Fonts nadal zewnętrzne (brak zweryfikowanych lokalnych plików fontu); brak wygenerowanego lockfile do czasu instalacji zależności. Zrzuty referencyjne main i ocena czytelności WebP, pomiary Lighthouse, weryfikacja sprzedawcy i checkoutu pozostają wymaganiami przed scaleniem. Nie obniżać jakości podglądów tylko dla osiągnięcia 700 kB.
+
+# v1.2.0 (kandydat)
+
+Darmowa dwustronicowa checklista ATS, dwa osobne artykuły poradnikowe, canonical, sitemap.xml, robots.txt, testy i pakiet SEOhost v1.2. PDF udostępniany bez rejestracji. Nie dodano analityki ani nowych zależności.

@@ -14,4 +14,6 @@ DirectoryIndex index.html
 </IfModule>
 <IfModule mod_mime.c>
   AddType image/webp .webp
+  AddType application/pdf .pdf
+  AddType application/xml .xml
 </IfModule>

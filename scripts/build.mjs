@@ -28,3 +28,17 @@ for (const name of (await readdir("assets/img")).sort()) {
 await writeFile(out+"/index.html",html);
 console.log(JSON.stringify({totalImageBytes:total,images:report},null,2));
 if(total>700000) console.warn("Cel 700 kB nieosiągnięty; nie obniżono automatycznie jakości podglądów.");
+
+// Publikujemy wyłącznie zatwierdzone materiały bezpłatne i poradniki.
+const preview = ["deploy-preview","branch-deploy"].includes(process.env.CONTEXT);
+for (const name of ["assets/downloads/checklista-ats.pdf","robots.txt","sitemap.xml","poradnik/cv-przyjazne-ats/index.html","poradnik/dopasowanie-cv/index.html"]) {
+  const target=out+"/"+name;
+  if(name.includes("/")) await mkdir(target.slice(0,target.lastIndexOf("/")),{recursive:true});
+  if(name.endsWith(".html") && preview) {
+    const source=await readFile(name,"utf8");
+    await writeFile(target,source.replace("</head>",'<meta name="robots" content="noindex, nofollow"></head>'));
+  } else if(name==="robots.txt" && preview) {
+    await writeFile(target,"User-agent: *\nDisallow: /\n");
+  } else await copyFile(name,target);
+}
+if(preview){const path=out+"/index.html";const source=await readFile(path,"utf8");await writeFile(path,source.replace("</head>",'<meta name="robots" content="noindex, nofollow"></head>'));}

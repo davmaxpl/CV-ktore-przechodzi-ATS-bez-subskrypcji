@@ -43,3 +43,28 @@ test("Treść reveal widoczna domyślnie",()=>assert.match(css,/\.reveal\s*\{\s*
 test("Brak plików płatnego produktu w katalogu grafik",async()=>{
   assert.ok((await readdir("assets/img")).every(name=>name.endsWith(".jpg")));
 });
+
+test("Darmowy PDF i artykuły mają prawidłowe odnośniki",async()=>{
+  const pdf=await readFile("assets/downloads/checklista-ats.pdf","ascii");
+  assert.ok(pdf.startsWith("%PDF-1.4"));
+  assert.match(pdf,/\/Count 2\b/);
+  const xref=Number(pdf.match(/startxref\n(\d+)/)[1]);
+  assert.equal(pdf.slice(xref,xref+4),"xref");
+  const xrefLines=pdf.slice(xref).split("\n").slice(3,13);
+  for(let i=0;i<xrefLines.length;i++) assert.ok(pdf.slice(Number(xrefLines[i].slice(0,10))).startsWith((i+1)+" 0 obj"));
+  assert.match(html,/data-checklist-download href="\/assets\/downloads\/checklista-ats\.pdf" download=/);
+  for (const slug of ["cv-przyjazne-ats","dopasowanie-cv"]) {
+    const article=await readFile("poradnik/"+slug+"/index.html","utf8");
+    assert.equal([...article.matchAll(/<h1>/g)].length,1);
+    assert.ok(article.includes('href="https://skutecznecv.davmax.pl/poradnik/'+slug+'/"'));
+    assert.ok(article.includes('href="/assets/downloads/checklista-ats.pdf"'));
+    assert.ok(html.includes('href="/poradnik/'+slug+'/"'));
+    assert.doesNotMatch(article,/<script\s*>|style="/);
+  }
+});
+test("Mapa strony obejmuje wyłącznie adresy publiczne",async()=>{
+  const sitemap=await readFile("sitemap.xml","utf8");
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length,3);
+  assert.doesNotMatch(sitemap,/netlify\.app/);
+  assert.ok((await readFile("robots.txt","utf8")).includes("https://skutecznecv.davmax.pl/sitemap.xml"));
+});

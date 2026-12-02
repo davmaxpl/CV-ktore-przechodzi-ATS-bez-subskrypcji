@@ -30,3 +30,7 @@ Korekta: runner przypięty do Ubuntu 24.04, Playwright zaktualizowany do 1.58.2 
 ## Wyniki commitu d8573d7
 
 Przebieg 46737505408: instalacja przeglądarek OK, 23/27 Playwright, 4 błędy: Chromium FAQ bez JS timeout, kontrast axe w trzech silnikach. Audyt: 1 high; JSON nie był widoczny w logach. Zmieniono odcienie tekstu dla kontrastu, usunięto przejście koloru tła nagłówka i płynne przewijanie bez JS. sharp 0.35.6 zastępuje 0.33.5 ze względu na opublikowane advisories (https://github.com/lovell/sharp/security/advisories/GHSA-wq5f-xc86-pv6w). Dokładny wynik audytu będzie widoczny w kolejnych logach. Dodano generowanie pakietu SEOhost tylko po sukcesie wszystkich kontroli. Nie scalono main.
+
+## v1.2
+
+Bazą jest bd8fdf0: 8/8 testów statycznych, 27/27 Playwright, 0 podatności npm. Dwa nowe testy statyczne i trzy testy Playwright w każdym z trzech silników sprawdzają nowy PDF, poradniki, canonical, sitemapę, nawigację bez JS oraz dostępność. Nowa wersja wymaga wyników CI. Odtworzono PDF z tych samych 15 punktów (zmieniono układ techniczny i krój PDF na Helvetica; oryginalnego binarnego PDF nie można bezpośrednio przekazać integracją). Wymagana kontrola wizualna PDF i podglądu przed publikacją. Nie scalono main.
