@@ -68,3 +68,23 @@ test("Mapa strony obejmuje wyłącznie adresy publiczne",async()=>{
   assert.doesNotMatch(sitemap,/netlify\.app/);
   assert.ok((await readFile("robots.txt","utf8")).includes("https://skutecznecv.davmax.pl/sitemap.xml"));
 });
+
+
+test("Źródła redakcyjne są polskojęzyczne i wyłącznie w sekcji źródeł",async()=>{
+  const allowed=new Set(["https://pomoc.erecruiter.pl/pl/articles/2728147-boolean-search-jak-wyszukac-kandydata","https://porady.pracuj.pl/rozwoj/czy-ai-zamiesza-w-cv-sprawdz-fakty-i-mity","https://www.praca.pl/poradniki/zmiana-pracy/systemy-ats-jak-moga-pomoc-w-rekrutacji-pracownikow_pr-7671.html","https://porady.pracuj.pl/rozwoj/jak-napisac-cv-zeby-spodobalo-sie-sztucznej-inteligencji","https://porady.pracuj.pl/pierwsza-praca/5-elementow-ktore-musisz-sprawdzic-przed-wyslaniem-cv"]);
+  for(const slug of ["cv-przyjazne-ats","dopasowanie-cv"]){
+    const article=await readFile("poradnik/"+slug+"/index.html","utf8");
+    const body=article.match(/<article class="article-copy">([\s\S]*?)<\/article>/)[1];
+    const section=body.match(/<section class="article-sources"[^>]*>[\s\S]*?<\/section>/)[0];
+    const links=[...section.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m=>m[1]);
+    assert.ok(links.length>=2);
+    for(const url of links)assert.ok(allowed.has(url),url);
+    assert.doesNotMatch(body.replace(section,""),/href="https?:\/\//);
+    assert.doesNotMatch(body,/greenhouse/i);
+  }
+  const generator=await readFile("scripts/generate-checklist.mjs","utf8");
+  assert.doesNotMatch(generator,/greenhouse/i);
+  assert.ok(generator.includes("Źródła: eRecruiter i Pracuj.pl. Odnośniki w sekcji źródeł poradnika."));
+  const {execFileSync}=await import("node:child_process");
+  execFileSync(process.execPath,["scripts/generate-checklist.mjs","--check"]);
+});

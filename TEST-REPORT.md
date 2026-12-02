@@ -34,3 +34,7 @@ Przebieg 46737505408: instalacja przeglądarek OK, 23/27 Playwright, 4 błędy: 
 ## v1.2
 
 Bazą jest bd8fdf0: 8/8 testów statycznych, 27/27 Playwright, 0 podatności npm. Dwa nowe testy statyczne i trzy testy Playwright w każdym z trzech silników sprawdzają nowy PDF, poradniki, canonical, sitemapę, nawigację bez JS oraz dostępność. Nowa wersja wymaga wyników CI. Odtworzono PDF z tych samych 15 punktów (zmieniono układ techniczny i krój PDF na Helvetica; oryginalnego binarnego PDF nie można bezpośrednio przekazać integracją). Wymagana kontrola wizualna PDF i podglądu przed publikacją. Nie scalono main.
+
+## Lokalizacja źródeł na Polskę
+
+Przebieg 46877522101 dla 11a5238 zakończył się sukcesem, łącznie z audytem i pakietem SEOhost. Zmieniono źródła w obu artykułach i PDF na polskojęzyczne, zapisano zasady redakcyjne i dodano test zakresu źródeł oraz zgodności PDF z generatorem. Nowe CI oczekuje na wynik. Nie zmieniono stylów ani procesu płatności.

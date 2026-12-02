@@ -13,3 +13,7 @@ Kontrole statyczne wykonane przez integrację GitHub; pełne testy Node, kompres
 # v1.2.0 (kandydat)
 
 Darmowa dwustronicowa checklista ATS, dwa osobne artykuły poradnikowe, canonical, sitemap.xml, robots.txt, testy i pakiet SEOhost v1.2. PDF udostępniany bez rejestracji. Nie dodano analityki ani nowych zależności.
+
+## Korekta redakcyjna v1.2
+
+Polskojęzyczne źródła w obu artykułach i darmowym PDF, zasady redakcyjne oraz automatyczna kontrola odnośników i zgodności PDF z generatorem.

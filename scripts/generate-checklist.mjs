@@ -1,4 +1,4 @@
-import {writeFile,mkdir} from "node:fs/promises";
+import {writeFile,mkdir,readFile} from "node:fs/promises";
 const entries=[
   [
     "Sprawdź instrukcję pracodawcy",
@@ -94,7 +94,7 @@ function makePdf(entries){
    text(52,134,"Skuteczne CV: poradnik, 5 szablonów DOCX i 30 przykładów przed i po.",10);
    text(52,119,"Sprawdź aktualną ofertę na stronie. Zakup jednorazowy, bez abonamentu.",10);
    rect(52,81,480,26,"0.04 0.33 0.41");text(63,90,"Zobacz poradnik: skutecznecv.davmax.pl",11,true,"1 1 1");
-   text(40,54,"Źródła: eRecruiter (CV a list motywacyjny); Greenhouse (Unsuccessful resume parse).",9);
+   text(40,54,"Źródła: eRecruiter i Pracuj.pl. Odnośniki w sekcji źródeł poradnika.",9);
   }
   text(40,38,"ATS wspiera rekrutację. Lista nie gwarantuje odczytu ani zaproszenia na rozmowę.",9);
   line(40,27,555,27);text(40,13,"DARMOWY MATERIAŁ / DO SAMODZIELNEJ PRACY",8,true);text(540,13,`${page+1}/2`,8,true);
@@ -104,5 +104,11 @@ function makePdf(entries){
  let pdf="%PDF-1.4\n",offsets=[0];for(let i=0;i<objs.length;i++){offsets.push(pdf.length);pdf+=`${i+1} 0 obj\n${objs[i]}\nendobj\n`}
  const xref=pdf.length;pdf+=`xref\n0 ${offsets.length}\n0000000000 65535 f \n`+offsets.slice(1).map(o=>`${String(o).padStart(10,"0")} 00000 n \n`).join("")+`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;return pdf;
 }
-await mkdir("assets/downloads",{recursive:true});
-await writeFile("assets/downloads/checklista-ats.pdf",makePdf(entries),"ascii");
+const generated=makePdf(entries);
+const path="assets/downloads/checklista-ats.pdf";
+if(process.argv.includes("--check")){
+  if(await readFile(path,"ascii")!==generated)throw new Error("PDF nie odpowiada generatorowi");
+}else{
+  await mkdir("assets/downloads",{recursive:true});
+  await writeFile(path,generated,"ascii");
+}
