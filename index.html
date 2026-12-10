@@ -4,25 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CV, na które odpowiadają rekruterzy — E-book PDF + 5 szablonów DOCX</title>
+  <link rel="canonical" href="https://skutecznecv.davmax.pl/">
   <meta name="description" content="Praktyczny przewodnik przeróbki CV w 90 minut na polski rynek pracy 2026/2027. E-book PDF (31 stron), 5 czystych szablonów DOCX bez subskrypcji i 30 polskich przykładów Przed/Po.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      try {
-        var pref = localStorage.getItem("theme-mode") || "auto";
-        if (pref !== "light" && pref !== "dark" && pref !== "auto") pref = "auto";
-        var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var resolved = pref === "auto" ? (sysDark ? "dark" : "light") : pref;
-        document.documentElement.setAttribute("data-theme", resolved);
-        document.documentElement.setAttribute("data-theme-pref", pref);
-      } catch (e) {}
-    })();
-  </script>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div id="siteContent" tabindex="-1">
+  <a class="skip-link" href="#top">Przejdź do treści</a>
 
   <!-- ==================== NAWIGACJA ==================== -->
   <header class="site-header" id="siteHeader">
@@ -37,6 +29,7 @@
           <li><a href="#podglad">Podgląd stron</a></li>
           <li><a href="#dla-kogo">Dla kogo</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="#poradnik">Poradnik</a></li>
         </ul>
       </nav>
 
@@ -63,7 +56,10 @@
     </div>
   </header>
 
-  <main id="top">
+
+
+
+  <main id="top" tabindex="-1">
 
     <!-- ==================== 1. SEKCJA GŁÓWNA (HERO) ==================== -->
     <section class="hero">
@@ -71,13 +67,13 @@
         <!-- Mockup 3D okładki + podgląd mobilny -->
         <div class="mockup-stage reveal">
           <div class="book-3d" aria-label="Wizualizacja 3D okładki e-booka CV, na które odpowiadają rekruterzy">
-            <img src="assets/img/cover-real.jpg" alt="Okładka e-booka CV, na które odpowiadają rekruterzy">
+            <img src="assets/img/cover-real.jpg" alt="Okładka e-booka CV, na które odpowiadają rekruterzy" fetchpriority="high">
             <div class="book-sheen"></div>
           </div>
           <div class="phone-preview" aria-label="Podgląd e-booka na telefonie">
             <span class="phone-tag">PDF + 5× DOCX</span>
             <div class="phone-notch"></div>
-            <img src="assets/img/demo-przyklady.jpg" alt="Przykładowa strona z transformacjami Przed i Po na ekranie telefonu">
+            <img src="assets/img/demo-przyklady.jpg" alt="Przykładowa strona z transformacjami Przed i Po na ekranie telefonu" decoding="async">
           </div>
         </div>
 
@@ -105,11 +101,12 @@
           </ul>
 
           <div class="hero-cta-row">
-            <button class="btn btn-primary" type="button" data-buy-btn>
+            <a class="btn btn-primary" href="https://www.naffy.io/davmaxdesign/cv-na-ktore-odpowiadaja-rekruterzy-3qt" data-buy-btn>
               <span>Kup teraz — <span data-price-inline>49 zł</span></span>
-            </button>
+            </a>
             <a class="btn btn-ghost" href="#podglad">Zobacz przykładowe strony</a>
           </div>
+          <p class="marketing-hero-link"><a href="#checklista">Pobierz darmową checklistę ATS</a></p>
           <p class="hero-micro">Natychmiastowa dostawa PDF + 5 plików DOCX po opłaceniu • Uczciwa obietnica bez „gwarancji etatu”</p>
         </div>
       </div>
@@ -130,6 +127,24 @@
     </section>
 
     <!-- ==================== 2. PROBLEM KLIENTA ==================== -->
+    <section class="section section-mist" id="checklista" aria-labelledby="checklista-title">
+      <div class="container">
+        <div class="marketing-panel">
+          <div>
+            <span class="eyebrow">Darmowy materiał • bez rejestracji</span>
+            <h2 class="section-title" id="checklista-title">Checklista ATS: <span class="title-accent-bar">15 kontroli przed wysłaniem CV</span></h2>
+            <p>Sprawdź format, czytelność, dopasowanie do ogłoszenia i wiarygodność dokumentu. Dwie strony do samodzielnej pracy, z miejscem na własne poprawki.</p>
+            <p class="marketing-note">PDF • 2 strony • 0 zł. Nie jest to test konkretnego systemu ATS ani gwarancja rozmowy kwalifikacyjnej.</p>
+            <a class="btn btn-primary" data-checklist-download href="/assets/downloads/checklista-ats.pdf" download="Skuteczne_CV_Checklista_ATS.pdf">Pobierz darmową checklistę PDF</a>
+          </div>
+          <div class="checklist-preview" aria-hidden="true">
+            <span class="marketing-kicker">SKUTECZNE CV / DAVMAX DESIGN</span><strong>15 kontroli ATS</strong>
+            <span>□ Format i struktura</span><span>□ Dopasowanie do oferty</span><span>□ Treść i wiarygodność</span><span>□ Ostatnia kontrola</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="problem">
       <div class="container split-grid">
         <div class="reveal">
@@ -280,11 +295,11 @@
 
         <div class="split-media reveal">
           <div class="media-frame">
-            <img src="assets/img/illu-ats-flow.jpg" alt="Ilustracja: uporządkowane CV płynnie przechodzące przez skaner ATS">
+            <img src="assets/img/illu-ats-flow.jpg" alt="Ilustracja: uporządkowane CV płynnie przechodzące przez skaner ATS" loading="lazy" decoding="async">
             <p class="media-caption">Czysta warstwa tekstowa + słowa kluczowe z ogłoszenia + konkretne wyniki w górnej połowie pierwszej strony.</p>
           </div>
-          <div class="media-frame" style="margin-top: 18px;">
-            <img src="assets/img/illu-desk-90min.jpg" alt="Ilustracja: 90-minutowy wieczorny plan pracy nad nowym CV">
+          <div class="media-frame u-v11-1">
+            <img src="assets/img/illu-desk-90min.jpg" alt="Ilustracja: 90-minutowy wieczorny plan pracy nad nowym CV" loading="lazy" decoding="async">
             <p class="media-caption">Spokojna praca z minutnikiem: 90 minut na Master CV, a potem tylko 15 minut na każdą kolejną ofertę.</p>
           </div>
         </div>
@@ -312,7 +327,7 @@
           <article class="inside-card reveal">
             <div class="inside-num">02</div>
             <h3>Poprawny plik CV i polskie prawo 2026/2027</h3>
-            <p>8 zasad technicznych, 10-sekundowy test <code style="font-size:0.84em;">Ctrl+A</code>, bezpieczne czcionki oraz aktualne zasady RODO (art. 22¹ KP, UODO) i jawności widełek (art. 18³ca KP).</p>
+            <p>8 zasad technicznych, 10-sekundowy test <code class="u-v11-2">Ctrl+A</code>, bezpieczne czcionki oraz aktualne zasady RODO (art. 22¹ KP, UODO) i jawności widełek (art. 18³ca KP).</p>
           </article>
 
           <article class="inside-card reveal">
@@ -336,7 +351,7 @@
           <article class="inside-card reveal">
             <div class="inside-num">06</div>
             <h3>5 szablonów DOCX + Checklista 15 pkt</h3>
-            <p>5 osobnych makiet A4 + 5 gotowych plików <code style="font-size:0.84em;">.docx</code> (Specjalista, Ekspert/Manager, Zmiana branży, IT/Analityk, Absolwent), checklista ATS, Lejek i Plan 14 dni.</p>
+            <p>5 osobnych makiet A4 + 5 gotowych plików <code class="u-v11-2">.docx</code> (Specjalista, Ekspert/Manager, Zmiana branży, IT/Analityk, Absolwent), checklista ATS, Lejek i Plan 14 dni.</p>
           </article>
         </div>
 
@@ -371,49 +386,49 @@
         </div>
 
         <div class="preview-grid">
-          <button class="preview-card reveal" type="button" data-preview-src="assets/img/demo-spis-tresci.jpg" data-preview-title="Strona 3: Klikalny Spis Treści i wykaz 5 szablonów DOCX">
+          <a class="preview-card reveal" href="assets/img/demo-spis-tresci.jpg" data-preview-src="assets/img/demo-spis-tresci.jpg" data-preview-title="Strona 3: Klikalny Spis Treści i wykaz 5 szablonów DOCX">
             <div class="preview-thumb">
-              <img src="assets/img/demo-spis-tresci.jpg" alt="Podgląd strony 3 — Spis treści e-booka">
+              <img src="assets/img/demo-spis-tresci.jpg" alt="Podgląd strony 3 — Spis treści e-booka" loading="lazy" decoding="async">
               <span class="preview-zoom-hint">Powiększ</span>
             </div>
             <div class="preview-meta">
               <strong>Spis treści (str. 3)</strong>
               <span>Przejrzysta nawigacja i lista 5 plików DOCX</span>
             </div>
-          </button>
+          </a>
 
-          <button class="preview-card reveal" type="button" data-preview-src="assets/img/demo-schemat-ats.jpg" data-preview-title="Strona 5: Schemat działania polskiego systemu ATS i mity vs fakty">
+          <a class="preview-card reveal" href="assets/img/demo-schemat-ats.jpg" data-preview-src="assets/img/demo-schemat-ats.jpg" data-preview-title="Strona 5: Schemat działania polskiego systemu ATS i mity vs fakty">
             <div class="preview-thumb">
-              <img src="assets/img/demo-schemat-ats.jpg" alt="Podgląd strony 5 — Schemat polskiego ATS">
+              <img src="assets/img/demo-schemat-ats.jpg" alt="Podgląd strony 5 — Schemat polskiego ATS" loading="lazy" decoding="async">
               <span class="preview-zoom-hint">Powiększ</span>
             </div>
             <div class="preview-meta">
               <strong>Schemat ATS (str. 5)</strong>
               <span>Droga CV z Pracuj.pl do eRecruiter</span>
             </div>
-          </button>
+          </a>
 
-          <button class="preview-card reveal" type="button" data-preview-src="assets/img/demo-przyklady.jpg" data-preview-title="Strona 13: 5 polskich przykładów Przed i Po (Administracja i biuro)">
+          <a class="preview-card reveal" href="assets/img/demo-przyklady.jpg" data-preview-src="assets/img/demo-przyklady.jpg" data-preview-title="Strona 13: 5 polskich przykładów Przed i Po (Administracja i biuro)">
             <div class="preview-thumb">
-              <img src="assets/img/demo-przyklady.jpg" alt="Podgląd strony 13 — Przykłady Przed i Po">
+              <img src="assets/img/demo-przyklady.jpg" alt="Podgląd strony 13 — Przykłady Przed i Po" loading="lazy" decoding="async">
               <span class="preview-zoom-hint">Powiększ</span>
             </div>
             <div class="preview-meta">
               <strong>Przykłady Przed/Po (str. 13)</strong>
               <span>1 z 6 stron transformacji (razem 30 przykładów)</span>
             </div>
-          </button>
+          </a>
 
-          <button class="preview-card reveal" type="button" data-preview-src="assets/img/demo-szablon.jpg" data-preview-title="Strona 24: Makieta Szablonu 1 — Klasyczny Specjalista ATS">
+          <a class="preview-card reveal" href="assets/img/demo-szablon.jpg" data-preview-src="assets/img/demo-szablon.jpg" data-preview-title="Strona 24: Makieta Szablonu 1 — Klasyczny Specjalista ATS">
             <div class="preview-thumb">
-              <img src="assets/img/demo-szablon.jpg" alt="Podgląd strony 24 — Szablon 1 CV przyjazny ATS">
+              <img src="assets/img/demo-szablon.jpg" alt="Podgląd strony 24 — Szablon 1 CV przyjazny ATS" loading="lazy" decoding="async">
               <span class="preview-zoom-hint">Powiększ</span>
             </div>
             <div class="preview-meta">
               <strong>Szablon 1 (str. 24)</strong>
               <span>1 z 5 czystych układów dostępnych w DOCX</span>
             </div>
-          </button>
+          </a>
         </div>
       </div>
     </section>
@@ -445,7 +460,7 @@
           <div class="benefit-card reveal">
             <div class="benefit-kicker">Rezultat 03 • Oszczędność</div>
             <h3>Zero ukrytych abonamentów na zawsze</h3>
-            <p>Dostajesz 5 czystych plików <code style="font-size:0.86em;">.docx</code>, które należą wyłącznie do Ciebie. Możesz je modyfikować za rok i za trzy lata — bez płacenia kreatorom CV.</p>
+            <p>Dostajesz 5 czystych plików <code class="u-v11-3">.docx</code>, które należą wyłącznie do Ciebie. Możesz je modyfikować za rok i za trzy lata — bez płacenia kreatorom CV.</p>
           </div>
 
           <div class="benefit-card reveal">
@@ -517,9 +532,9 @@
           </div>
 
           <div class="offer-cta-wrap">
-            <button class="btn btn-accent" type="button" data-buy-btn>
+            <a class="btn btn-accent" href="https://www.naffy.io/davmaxdesign/cv-na-ktore-odpowiadaja-rekruterzy-3qt" data-buy-btn>
               Kup teraz — przejdź do bezpiecznej płatności
-            </button>
+            </a>
             <p class="delivery-info">
               <strong>Format i dostawa:</strong> produkt cyfrowy (PDF + 5 plików DOCX). Bezpośrednio po zaksięgowaniu płatności przez <span data-provider-label>Naffy</span> otrzymasz link do pobrania paczki na swój adres e-mail.
             </p>
@@ -534,7 +549,7 @@
 
         <div class="offer-mockup reveal">
           <div class="book-3d">
-            <img src="assets/img/cover-real.jpg" alt="Okładka e-booka CV, na które odpowiadają rekruterzy">
+            <img src="assets/img/cover-real.jpg" alt="Okładka e-booka CV, na które odpowiadają rekruterzy" loading="lazy" decoding="async">
             <div class="book-sheen"></div>
           </div>
           <div class="offer-format-badge">PDF (31 str. A4) + 5 edytowalnych plików DOCX</div>
@@ -543,6 +558,14 @@
     </section>
 
     <!-- ==================== 9. NAJCZĘŚCIEJ ZADAWANE PYTANIA (FAQ) ==================== -->
+    <section class="section" id="poradnik" aria-labelledby="poradnik-title">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Praktyczna wiedza</span><h2 class="section-title" id="poradnik-title">Poradnik <span class="title-accent-bar">Skuteczne CV</span></h2><p class="section-lead">Dwa darmowe artykuły, które pomogą przygotować dokument i świadomie dopasować go do oferty.</p></div>
+        <div class="marketing-guides"><article class="marketing-guide"><span class="marketing-kicker">PORADNIK CV</span><h3><a href="/poradnik/cv-przyjazne-ats/">Jak przygotować CV przyjazne ATS?</a></h3><p>Sprawdź format, strukturę i dopasowanie CV do oferty. Bez mitów o ATS i bez gwarancji wyniku.</p><a class="btn btn-ghost" href="/poradnik/cv-przyjazne-ats/">Czytaj artykuł <span class="sr-only">Jak przygotować CV przyjazne ATS?</span></a></article>
+<article class="marketing-guide"><span class="marketing-kicker">PORADNIK CV</span><h3><a href="/poradnik/dopasowanie-cv/">Jak dopasować CV do oferty w 15 minut?</a></h3><p>Praktyczny plan trzech pięciominutowych etapów dopasowania CV do ogłoszenia, bez wymyślania doświadczenia.</p><a class="btn btn-ghost" href="/poradnik/dopasowanie-cv/">Czytaj artykuł <span class="sr-only">Jak dopasować CV do oferty w 15 minut?</span></a></article></div>
+      </div>
+    </section>
+
     <section class="section section-soft" id="faq">
       <div class="container">
         <div class="section-head reveal">
@@ -551,89 +574,89 @@
         </div>
 
         <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false">
+          <details class="faq-item">
+            <summary class="faq-btn">
               <span>W jakim formacie otrzymam produkt?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
+            </summary>
             <div class="faq-panel">
               <div class="faq-panel-inner">
                 <p>Otrzymasz 31-stronicowy e-book w formacie <strong>PDF (A4, z zaznaczalnym tekstem i klikalnym spisem treści)</strong> oraz paczkę <strong>5 czystych, edytowalnych szablonów CV w formacie .docx</strong>, gotowych do uzupełnienia i wyeksportowania do PDF.</p>
               </div>
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false">
+          <details class="faq-item">
+            <summary class="faq-btn">
               <span>Jak i kiedy otrzymam e-booka po zakupie?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
+            </summary>
             <div class="faq-panel">
               <div class="faq-panel-inner">
                 <p>Po kliknięciu „Kup teraz” zostaniesz przekierowany/a na bezpieczną stronę płatności Naffy. Natychmiast po zaksięgowaniu płatności system wyśle link do pobrania wszystkich plików bezpośrednio na adres e-mail podany w zamówieniu.</p>
               </div>
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false">
+          <details class="faq-item">
+            <summary class="faq-btn">
               <span>Czy mogę czytać e-booka na telefonie lub tablecie?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
+            </summary>
             <div class="faq-panel">
               <div class="faq-panel-inner">
                 <p>Tak. E-book został złożony z wyraźną hierarchią nagłówków, dużym kontrastem i czytelną typografią, dzięki czemu wygodnie otworzysz go na smartfonie (Android / iOS), tablecie i komputerze — bez instalowania płatnych aplikacji. Samo przepisywanie CV z szablonu DOCX najwygodniej wykonać na komputerze.</p>
               </div>
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false">
+          <details class="faq-item">
+            <summary class="faq-btn">
               <span>Czy potrzebuję płatnego Microsoft Word, żeby edytować 5 szablonów?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
+            </summary>
             <div class="faq-panel">
               <div class="faq-panel-inner">
                 <p>Nie. Wszystkie 5 plików <code>.docx</code> otworzysz i wyeksportujesz do PDF bezpłatnie w <strong>Dokumentach Google (Google Docs)</strong>, darmowym pakiecie <strong>LibreOffice Writer</strong>, Apple Pages albo w klasycznym Microsoft Word — bez żadnych ukrytych abonamentów.</p>
               </div>
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false">
+          <details class="faq-item">
+            <summary class="faq-btn">
               <span>Czy poradnik jest odpowiedni dla początkujących lub osób bez długiego stażu?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
+            </summary>
             <div class="faq-panel">
               <div class="faq-panel-inner">
                 <p>Tak. W e-booku znajduje się dedykowany <strong>Szablon 5 (Absolwent / Pierwsza praca)</strong>, konkretne przykłady Przed/Po dla praktyk i projektów uczelnianych oraz podrozdział pokazujący, jak napisać mocne CV bez długiego doświadczenia komercyjnego (a także jak opisać przerwę w pracy lub zmianę branży).</p>
               </div>
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false">
+          <details class="faq-item">
+            <summary class="faq-btn">
               <span>Czy zakup e-booka gwarantuje zdobycie pracy?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
+            </summary>
             <div class="faq-panel">
               <div class="faq-panel-inner">
                 <p>Uczciwie: nie — żaden poradnik nie może tego zagwarantować, ponieważ o zatrudnieniu decydują też m.in. koniunktura w branży, Twoje kwalifikacje, oczekiwania finansowe i przebieg rozmów. Pakiet daje Ci natomiast konkretny system usunięcia błędów technicznych ATS i merytorycznych, które najczęściej obniżają odzew na etapie CV.</p>
               </div>
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button class="faq-btn" type="button" aria-expanded="false">
+          <details class="faq-item">
+            <summary class="faq-btn">
               <span>Jak wyglądają kwestie faktury i zwrotu dla treści cyfrowych?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
+            </summary>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p>Szczegółowe zasady wystawiania rachunku/faktury oraz prawa odstąpienia od umowy dotyczącej treści cyfrowych dostarczanych natychmiast po zakupie określone są w <a href="https://www.naffy.io/davmaxdesign/terms" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Regulaminie sprzedawcy</a> oraz podczas składania zamówienia w Naffy.</p>
+                <p>Szczegółowe zasady wystawiania rachunku/faktury oraz prawa odstąpienia od umowy dotyczącej treści cyfrowych dostarczanych natychmiast po zakupie określone są w <a href="https://www.naffy.io/davmaxdesign/terms" target="_blank" rel="noopener noreferrer" data-link-terms class="u-v11-4">Regulaminie sprzedawcy</a> oraz podczas składania zamówienia w Naffy.</p>
               </div>
             </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -649,21 +672,24 @@
           <p>
             Praktyczny przewodnik PDF (31 stron A4) i 5 czystych szablonów DOCX na polski rynek pracy 2026/2027. Treści mają charakter edukacyjno-informacyjny i nie stanowią porady prawnej.
           </p>
-          <ul style="margin-top: 12px;">
+          <ul class="u-v11-5">
             <li><a href="#w-srodku">Spis treści i zawartość</a></li>
             <li><a href="#podglad">Podgląd stron demo</a></li>
             <li><a href="#oferta">Oferta i zakup</a></li>
+            <li><a href="#checklista">Darmowa checklista ATS</a></li>
+            <li><a href="#poradnik">Poradnik</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Informacje prawne</h4>
+<button type="button" class="analytics-settings" data-analytics-settings hidden>Ustawienia prywatności i cookies</button>
           <ul>
             <li><a href="https://www.naffy.io/davmaxdesign/terms" target="_blank" rel="noopener noreferrer" data-link-terms>Regulamin sprzedawcy</a></li>
             <li><a href="https://www.naffy.io/davmaxdesign/privacy" target="_blank" rel="noopener noreferrer" data-link-privacy>Polityka prywatności i RODO</a></li>
             <li><a href="https://www.naffy.io/davmaxdesign/terms" target="_blank" rel="noopener noreferrer" data-link-consumer>Prawa konsumenta i zwroty treści cyfrowych</a></li>
           </ul>
-          <p style="margin-top: 12px; font-size: 0.8rem;">
+          <p class="u-v11-6">
             Bezpieczne płatności i automatyczna dostawa treści cyfrowych realizowane za pośrednictwem platformy Naffy.
           </p>
         </div>
@@ -671,10 +697,10 @@
         <div class="footer-col">
           <h4>Dane sprzedawcy i kontakt</h4>
           <div class="footer-seller-card">
-            <p style="margin: 0 0 6px 0;"><strong style="color:#ffffff;" data-seller-name>Dawid Ślusarczyk DAVMAX</strong></p>
-            <p style="margin: 0 0 4px 0; display: none;" data-seller-tax></p>
-            <p style="margin: 0 0 8px 0; display: none;" data-seller-address></p>
-            <p style="margin: 0;">Kontakt: <a href="mailto:kontakt@davmax.pl" data-seller-email>kontakt@davmax.pl</a></p>
+            <p class="u-v11-7"><strong data-seller-name class="u-v11-8">Dawid Ślusarczyk DAVMAX</strong></p>
+            <p data-seller-tax class="u-v11-9" hidden></p>
+            <p data-seller-address class="u-v11-10" hidden></p>
+            <p class="u-v11-11">Kontakt: <a href="mailto:kontakt@davmax.pl" data-seller-email>kontakt@davmax.pl</a></p>
           </div>
         </div>
       </div>
@@ -685,36 +711,30 @@
       </div>
     </div>
   </footer>
+</div>
+<section class="analytics-consent" id="analyticsConsent" aria-labelledby="analyticsTitle" aria-describedby="analyticsMessage" hidden>
+  <div class="container analytics-layout">
+    <div class="analytics-copy">
+      <h2 class="sr-only" id="analyticsTitle">Pliki cookies i prywatność</h2>
+      <p id="analyticsMessage">Za Twoją zgodą używamy cookies analitycznych Google Analytics do pomiaru ruchu.</p>
+      <details class="analytics-details"><summary aria-label="Szczegóły dotyczące cookies">Szczegóły</summary><p>Cookies analityczne Google Analytics służą do mierzenia odwiedzin, źródeł ruchu i kliknięć. Odmowa nie ogranicza dostępu do materiałów ani zakupu. Administrator witryny: DAVMAX (kontakt@davmax.pl). Dane techniczne, identyfikatory cookies, przybliżona lokalizacja, źródła ruchu i aktywność na stronie mogą być przetwarzane przez Google Analytics (Google Ireland Limited), także poza EOG. Podstawa pomiaru to dobrowolna zgoda. Funkcje reklamowe są wyłączone w kodzie. Ustawienie zgody oraz własne cookies analityczne mają okres ważności do 180 dni. W sprawie praw dostępu, usunięcia, ograniczenia i wycofania zgody skontaktuj się z administratorem; masz też prawo skargi do Prezesa UODO. Więcej: <a href="https://policies.google.com/privacy?hl=pl" rel="noopener noreferrer">Prywatność Google</a>. Zakup obsługuje odrębna platforma Naffy. Ustawienia możesz zmienić w stopce strony.</p></details>
+    </div>
+    <div class="analytics-actions"><button type="button" class="analytics-choice" data-analytics-choice="deny" aria-label="Odrzuć cookies analityczne">Odrzuć</button><button type="button" class="analytics-choice" data-analytics-choice="allow" aria-label="Akceptuj cookies analityczne">Akceptuj</button></div>
+    <p id="analyticsStatus" role="status" hidden></p>
+  </div>
+</section>
 
   <!-- ==================== MODAL 1: LIGHTBOX PODGLĄDU STRON DEMO ==================== -->
-  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+  <dialog class="modal-backdrop" id="lightboxModal" aria-labelledby="lightboxTitle">
     <div class="modal-dialog lightbox">
       <button class="modal-close" type="button" data-close-modal aria-label="Zamknij podgląd">×</button>
       <h3 id="lightboxTitle">Podgląd strony demonstracyjnej</h3>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="Powiększony podgląd przykładowej strony e-booka">
+      <img class="lightbox-img" id="lightboxImg" alt="Powiększony podgląd przykładowej strony e-booka">
     </div>
-  </div>
+  </dialog>
 
-  <!-- ==================== MODAL 2: TRYB DEMO PRZYCISKU KUP TERAZ (GDY BRAK LINKU DO KOSZYKA) ==================== -->
-  <div class="modal-backdrop" id="demoCheckoutModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
-    <div class="modal-dialog">
-      <button class="modal-close" type="button" data-close-modal aria-label="Zamknij komunikat">×</button>
-      <h3 id="demoModalTitle">Tryb demonstracyjny — brak podłączonego linku płatności</h3>
-      <p>
-        Przycisk <strong>„Kup teraz”</strong> działa poprawnie, ale nie wkleiłeś/aś jeszcze linku do koszyka (np. z <strong>Naffy</strong> lub <strong>Easycart</strong>). Zgodnie z zasadami bezpieczeństwa strona nie symuluje fałszywego zakupu ani nie udostępnia pełnego PDF publicznie.
-      </p>
-      <p><strong>Jak podłączyć sprzedaż w 30 sekund:</strong></p>
-      <div class="modal-code">// Otwórz plik: strona-sprzedazowa/config.js
-checkoutUrl: "https://www.naffy.io/twoja-marka/cv-ats",
-priceText: "49 zł",</div>
-      <p style="font-size: 0.85rem; color: var(--ink-500);">
-        Po wklejeniu linku kliknięcie przycisku „Kup teraz” automatycznie przekieruje klienta do bezpiecznej bramki płatności i automatycznej wysyłki plików PDF + 5× DOCX.
-      </p>
-      <button class="btn btn-primary btn-sm" type="button" data-close-modal>Rozumiem, zamknij</button>
-    </div>
-  </div>
-
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>
