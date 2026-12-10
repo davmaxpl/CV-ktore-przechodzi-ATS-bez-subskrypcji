@@ -1,0 +1,56 @@
+name: Kontrola wersji 1.3
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['release/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalacja zależności
+        id: npm_install
+        run: npm install
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
+      - name: Audyt bezpieczeństwa npm
+        if: always() && steps.npm_install.outcome == 'success'
+        run: |
+          set +e
+          npm audit --audit-level=high --json > npm-audit.json
+          result=$?
+          cat npm-audit.json
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+            npm-audit.json
+            package-lock.json
+          if-no-files-found: warn
+      - name: Przygotuj pakiet SEOhost po zaliczeniu kontroli
+        if: success()
+        run: |
+          cp -a dist seohost-site
+          rm seohost-site/_headers
+          cp deployment/seohost.htaccess seohost-site/.htaccess
+          cd seohost-site
+          zip -r ../SkuteczneCV_v1.3_SEOhost.zip .
+      - name: Udostępnij pakiet SEOhost
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SkuteczneCV_v1.3_SEOhost
+          path: SkuteczneCV_v1.3_SEOhost.zip
+          if-no-files-found: error

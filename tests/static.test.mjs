@@ -1,0 +1,106 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFile,readdir,access} from "node:fs/promises";
+import vm from "node:vm";
+const html=await readFile("index.html","utf8");
+const css=await readFile("styles.css","utf8");
+const app=await readFile("app.js","utf8");
+const theme=await readFile("theme.js","utf8");
+const config=await readFile("config.js","utf8");
+const headers=await readFile("_headers","utf8");
+const ctx={window:{}};
+vm.runInNewContext(config,ctx);
+const cfg=ctx.window.EBOOK_CONFIG;
+test("Skrypty mają poprawną składnię",()=>{for(const s of [app,theme,config])new vm.Script(s);});
+test("Dwa statyczne linki zakupu i cena zgodne z konfiguracją",()=>{
+  const links=[...html.matchAll(/<a\b[^>]*\bdata-buy-btn[^>]*>/g)].map(m=>m[0]);
+  assert.equal(links.length,2);
+  assert.equal(new URL(cfg.checkoutUrl).protocol,"https:");
+  assert.equal(new URL(cfg.checkoutUrl).hostname,"www.naffy.io");
+  for(const link of links)assert.ok(link.includes('href="'+cfg.checkoutUrl+'"'));
+  for(const attr of ["data-price-inline","data-price-main"])assert.ok(html.includes(attr+">"+cfg.priceText+"<"));
+});
+test("Identyfikatory są unikalne, kotwice istnieją",()=>{
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),m[1]);
+});
+test("Cztery podglądy i siedem natywnych FAQ",()=>{
+  assert.equal([...html.matchAll(/<a class="preview-card/g)].length,4);
+  assert.equal([...html.matchAll(/<details class="faq-item"/g)].length,7);
+  assert.equal([...html.matchAll(/<summary class="faq-btn"/g)].length,7);
+  assert.ok(html.includes('<dialog class="modal-backdrop" id="lightboxModal"'));
+});
+test("Grafiki i skrypty istnieją",async()=>{
+  for(const m of html.matchAll(/(?:src|href|data-preview-src)="((?:assets\/img\/[^"]+|(?:theme|config|app)\.js))"/g))await access(m[1]);
+});
+test("Brak osadzonych skryptów i stylów; CSP obecne",()=>{
+  assert.doesNotMatch(html,/<script\s*>|style="/);
+  assert.match(headers,/Content-Security-Policy:/);
+  assert.match(headers,/Permissions-Policy:/);
+});
+test("Treść reveal widoczna domyślnie",()=>assert.match(css,/\.reveal\s*\{\s*opacity:\s*1/));
+test("Brak plików płatnego produktu w katalogu grafik",async()=>{
+  assert.ok((await readdir("assets/img")).every(name=>name.endsWith(".jpg")));
+});
+
+test("Darmowy PDF i artykuły mają prawidłowe odnośniki",async()=>{
+  const pdf=await readFile("assets/downloads/checklista-ats.pdf","ascii");
+  assert.ok(pdf.startsWith("%PDF-1.4"));
+  assert.match(pdf,/\/Count 2\b/);
+  const xref=Number(pdf.match(/startxref\n(\d+)/)[1]);
+  assert.equal(pdf.slice(xref,xref+4),"xref");
+  const xrefLines=pdf.slice(xref).split("\n").slice(3,13);
+  for(let i=0;i<xrefLines.length;i++) assert.ok(pdf.slice(Number(xrefLines[i].slice(0,10))).startsWith((i+1)+" 0 obj"));
+  assert.match(html,/data-checklist-download href="\/assets\/downloads\/checklista-ats\.pdf" download=/);
+  for (const slug of ["cv-przyjazne-ats","dopasowanie-cv"]) {
+    const article=await readFile("poradnik/"+slug+"/index.html","utf8");
+    assert.equal([...article.matchAll(/<h1>/g)].length,1);
+    assert.ok(article.includes('href="https://skutecznecv.davmax.pl/poradnik/'+slug+'/"'));
+    assert.ok(article.includes('href="/assets/downloads/checklista-ats.pdf"'));
+    assert.ok(html.includes('href="/poradnik/'+slug+'/"'));
+    assert.doesNotMatch(article,/<script\s*>|style="/);
+  }
+});
+test("Mapa strony obejmuje wyłącznie adresy publiczne",async()=>{
+  const sitemap=await readFile("sitemap.xml","utf8");
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length,3);
+  assert.doesNotMatch(sitemap,/netlify\.app/);
+  assert.ok((await readFile("robots.txt","utf8")).includes("https://skutecznecv.davmax.pl/sitemap.xml"));
+});
+
+
+test("Źródła redakcyjne są polskojęzyczne i wyłącznie w sekcji źródeł",async()=>{
+  const allowed=new Set(["https://pomoc.erecruiter.pl/pl/articles/2728147-boolean-search-jak-wyszukac-kandydata","https://porady.pracuj.pl/rozwoj/czy-ai-zamiesza-w-cv-sprawdz-fakty-i-mity","https://www.praca.pl/poradniki/zmiana-pracy/systemy-ats-jak-moga-pomoc-w-rekrutacji-pracownikow_pr-7671.html","https://porady.pracuj.pl/rozwoj/jak-napisac-cv-zeby-spodobalo-sie-sztucznej-inteligencji","https://porady.pracuj.pl/pierwsza-praca/5-elementow-ktore-musisz-sprawdzic-przed-wyslaniem-cv"]);
+  for(const slug of ["cv-przyjazne-ats","dopasowanie-cv"]){
+    const article=await readFile("poradnik/"+slug+"/index.html","utf8");
+    const body=article.match(/<article class="article-copy">([\s\S]*?)<\/article>/)[1];
+    const section=body.match(/<section class="article-sources"[^>]*>[\s\S]*?<\/section>/)[0];
+    const links=[...section.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m=>m[1]);
+    assert.ok(links.length>=2);
+    for(const url of links)assert.ok(allowed.has(url),url);
+    assert.doesNotMatch(body.replace(section,""),/href="https?:\/\//);
+    assert.doesNotMatch(body,/greenhouse/i);
+  }
+  const generator=await readFile("scripts/generate-checklist.mjs","utf8");
+  assert.doesNotMatch(generator,/greenhouse/i);
+  assert.ok(generator.includes("Źródła: eRecruiter i Pracuj.pl. Odnośniki w sekcji źródeł poradnika."));
+  const {execFileSync}=await import("node:child_process");
+  execFileSync(process.execPath,["scripts/generate-checklist.mjs","--check"]);
+});
+
+test("Analityka: osobny skrypt, dobrowolna zgoda i CSP",async()=>{
+ const code=await readFile("analytics.js","utf8");
+ new vm.Script(code);
+ assert.match(code,/read\(\)!=="allow"/);
+ assert.match(code,/ad_storage:"denied"/);
+ assert.match(code,/allow_google_signals:false/);
+ assert.equal(cfg.analyticsMeasurementId,"G-97DPZ2VWJG");
+ for(const path of ["index.html","poradnik/cv-przyjazne-ats/index.html","poradnik/dopasowanie-cv/index.html"]){
+  const h=await readFile(path,"utf8");
+  assert.ok(h.includes('data-analytics-choice="allow"')&&h.includes('data-analytics-choice="deny"')&&h.includes('src="/analytics.js" defer'));
+  assert.doesNotMatch(h,/googletagmanager\.com\/gtag\/js/);
+ }
+ assert.match(headers,/script-src 'self' https:\/\/www\.googletagmanager\.com;/);
+ assert.doesNotMatch(headers,/unsafe-inline|unsafe-eval|doubleclick/);
+});
