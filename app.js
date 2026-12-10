@@ -1,256 +1,167 @@
-/**
- * Interaktywność strony sprzedażowej (nawigacja, konfiguracja ceny/koszyka,
- * akordeon FAQ, lightbox stron demo oraz płynne animacje przewijania).
- */
+/** Skuteczne CV v1.1: niezależne moduły i bezpieczne zachowanie awaryjne. */
 (function () {
   "use strict";
-
   const cfg = window.EBOOK_CONFIG || {};
-
-  // 1. Wstrzyknięcie danych z config.js (cena, sprzedawca, linki prawne)
-  function applyConfig() {
-    document.querySelectorAll("[data-price-inline]").forEach(function (el) {
-      el.textContent = cfg.priceText || "[Uzupełnij cenę]";
-    });
-    document.querySelectorAll("[data-price-main]").forEach(function (el) {
-      el.textContent = cfg.priceText || "[Uzupełnij cenę, np. XX zł]";
-    });
-    document.querySelectorAll("[data-price-note]").forEach(function (el) {
-      if (cfg.priceNote) el.textContent = cfg.priceNote;
-    });
-    document.querySelectorAll("[data-provider-label]").forEach(function (el) {
-      if (cfg.paymentProviderLabel) el.textContent = cfg.paymentProviderLabel;
-    });
-    document.querySelectorAll("[data-brand-name]").forEach(function (el) {
-      if (!cfg.brandName) return;
-      el.textContent = cfg.brandName;
-    });
-    document.querySelectorAll("[data-seller-name]").forEach(function (el) {
-      if (cfg.sellerName) el.textContent = cfg.sellerName;
-    });
-    document.querySelectorAll("[data-seller-name-inline]").forEach(function (el) {
-      if (cfg.sellerName) el.textContent = cfg.sellerName;
-    });
-    document.querySelectorAll("[data-seller-tax]").forEach(function (el) {
-      if (cfg.sellerTaxInfo) {
-        el.textContent = cfg.sellerTaxInfo;
-        el.style.display = "";
-      } else {
-        el.style.display = "none";
-      }
-    });
-    document.querySelectorAll("[data-seller-address]").forEach(function (el) {
-      if (cfg.sellerAddress) {
-        el.textContent = cfg.sellerAddress;
-        el.style.display = "";
-      } else {
-        el.style.display = "none";
-      }
-    });
-    document.querySelectorAll("[data-seller-email]").forEach(function (el) {
-      if (!cfg.contactEmail) return;
-      el.textContent = cfg.contactEmail;
-      if (cfg.contactEmail.indexOf("@") > 0 && cfg.contactEmail.indexOf("[") === -1) {
-        el.setAttribute("href", "mailto:" + cfg.contactEmail);
-      } else {
-        el.setAttribute("href", "#oferta");
-      }
-    });
-
-    function setLegalLink(selector, url, cleanLabel) {
-      document.querySelectorAll(selector).forEach(function (el) {
-        if (url && url.indexOf("#uzupelnij") !== 0) {
-          el.setAttribute("href", url);
-          el.setAttribute("target", "_blank");
-          el.setAttribute("rel", "noopener noreferrer");
-          el.textContent = cleanLabel;
-        } else {
-          el.addEventListener("click", function (e) {
-            e.preventDefault();
-            const col = el.closest(".footer-col");
-            const note = col ? col.querySelector("p") : null;
-            if (note) {
-              note.style.color = "#ffffff";
-              note.style.fontWeight = "600";
-            }
-          });
-        }
+  const root = document.documentElement;
+  const all = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const one = (selector, scope = document) => scope.querySelector(selector);
+  function safely(init) {
+    try { init(); } catch (error) { console.error("Skuteczne CV:", error); }
+  }
+  function trustedUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" &&
+        url.hostname === "www.naffy.io" &&
+        !url.username && !url.password && !url.port ? url.href : null;
+    } catch { return null; }
+  }
+  function initConfig() {
+    const text = (selector, value) => {
+      if (typeof value === "string" && value.trim()) all(selector).forEach(el => { el.textContent = value; });
+    };
+    text("[data-price-inline], [data-price-main]", cfg.priceText);
+    text("[data-price-note]", cfg.priceNote);
+    text("[data-provider-label]", cfg.paymentProviderLabel);
+    text("[data-brand-name]", cfg.brandName);
+    text("[data-seller-name], [data-seller-name-inline]", cfg.sellerName);
+    for (const [selector, value] of [["[data-seller-tax]", cfg.sellerTaxInfo], ["[data-seller-address]", cfg.sellerAddress]]) {
+      all(selector).forEach(el => {
+        if (typeof value === "string" && value.trim()) { el.textContent = value; el.hidden = false; }
+        else el.hidden = true;
       });
     }
-    setLegalLink("[data-link-terms]", cfg.termsUrl, "Regulamin sprzedawcy");
-    setLegalLink("[data-link-privacy]", cfg.privacyUrl, "Polityka prywatności i RODO");
-    setLegalLink("[data-link-consumer]", cfg.consumerRightsUrl, "Prawa konsumenta i zwroty treści cyfrowych");
-  }
-
-  // 2. Sticky header shadow + mobilne menu
-  const header = document.getElementById("siteHeader");
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  window.addEventListener("scroll", function () {
-    if (!header) return;
-    header.classList.toggle("scrolled", window.scrollY > 12);
-  }, { passive: true });
-
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", function () {
-      const open = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
+    if (typeof cfg.contactEmail === "string" && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(cfg.contactEmail)) {
+      all("[data-seller-email]").forEach(el => {
+        el.textContent = cfg.contactEmail;
+        el.href = "mailto:" + cfg.contactEmail;
+      });
+    }
+    for (const [selector, value] of [["[data-link-terms]", cfg.termsUrl], ["[data-link-privacy]", cfg.privacyUrl], ["[data-link-consumer]", cfg.consumerRightsUrl]]) {
+      const url = trustedUrl(value);
+      if (url) all(selector).forEach(el => { el.href = url; });
+    }
+    all("[data-buy-btn]").forEach(el => {
+      const url = trustedUrl(cfg.checkoutUrl) || trustedUrl(el.getAttribute("href"));
+      if (url) el.href = url;
+      else {
+        el.removeAttribute("href");
+        el.setAttribute("aria-disabled", "true");
+      }
     });
-    navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
+  }
+  function initNavigation() {
+    const header = one("#siteHeader"), toggle = one("#menuToggle"), nav = one("#navLinks");
+    const content = one("#siteContent");
+    const scroll = () => header?.classList.toggle("scrolled", (document.body.classList.contains("consent-docked") ? content?.scrollTop || 0 : window.scrollY) > 12);
+    scroll();
+    window.addEventListener("scroll", scroll, {passive: true});
+    content?.addEventListener("scroll", scroll, {passive: true});
+    if (!toggle || !nav) return;
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
+    }
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    all("a", nav).forEach(link => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && nav.classList.contains("open")) { setOpen(false); toggle.focus(); }
+    });
+    const media = window.matchMedia("(max-width: 720px)");
+    const reset = () => setOpen(false);
+    if (media.addEventListener) media.addEventListener("change", reset);
+    else if (media.addListener) media.addListener(reset);
+    root.classList.add("menu-ready");
+  }
+  function initPreview() {
+    const modal = one("#lightboxModal"), image = one("#lightboxImg"), title = one("#lightboxTitle");
+    if (!modal || !image || typeof modal.showModal !== "function") return;
+    let previousFocus;
+    all("[data-preview-src]").forEach(link => {
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const path = link.getAttribute("data-preview-src");
+        if (!path) return;
+        image.src = path;
+        image.alt = one("img", link)?.alt || "Podgląd strony";
+        if (title) title.textContent = link.getAttribute("data-preview-title") || "Podgląd strony";
+        previousFocus = link;
+        try {
+          modal.showModal();
+          event.preventDefault();
+          document.body.classList.add("modal-open");
+          one("[data-close-modal]", modal)?.focus();
+        } catch { /* Zwykły link działa nadal. */ }
+      });
+    });
+    all("[data-close-modal]", modal).forEach(btn => btn.addEventListener("click", () => modal.close()));
+    modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+    modal.addEventListener("close", () => {
+      document.body.classList.remove("modal-open");
+      previousFocus?.focus();
+    });
+  }
+  function initFaq() {
+    all(".faq-item").forEach(item => {
+      one("summary", item)?.addEventListener("click", () => {
+        if (!item.open) all(".faq-item[open]").forEach(other => { if (other !== item) other.open = false; });
       });
     });
   }
-
-  // 3. Obsługa przycisków „Kup teraz” (prawdziwe przekierowanie LUB bezpieczny tryb demo)
-  const demoModal = document.getElementById("demoCheckoutModal");
-
-  function openModal(modal) {
-    if (!modal) return;
-    modal.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeAllModals() {
-    document.querySelectorAll(".modal-backdrop.open").forEach(function (m) {
-      m.classList.remove("open");
-    });
-    document.body.style.overflow = "";
-  }
-
-  document.querySelectorAll("[data-buy-btn]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const url = (cfg.checkoutUrl || "").trim();
-      if (url && /^https?:\/\//i.test(url)) {
-        window.location.href = url;
-      } else {
-        openModal(demoModal);
-      }
-    });
-  });
-
-  // 4. Lightbox podglądu 4 stron demonstracyjnych
-  const lightboxModal = document.getElementById("lightboxModal");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxTitle = document.getElementById("lightboxTitle");
-
-  document.querySelectorAll("[data-preview-src]").forEach(function (card) {
-    card.addEventListener("click", function () {
-      if (!lightboxModal || !lightboxImg) return;
-      lightboxImg.src = card.getAttribute("data-preview-src");
-      if (lightboxTitle) {
-        lightboxTitle.textContent = card.getAttribute("data-preview-title") || "Podgląd strony";
-      }
-      openModal(lightboxModal);
-    });
-  });
-
-  document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
-    btn.addEventListener("click", closeAllModals);
-  });
-
-  document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
-    backdrop.addEventListener("click", function (e) {
-      if (e.target === backdrop) closeAllModals();
-    });
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeAllModals();
-  });
-
-  // 5. Akordeon FAQ
-  document.querySelectorAll(".faq-item").forEach(function (item) {
-    const btn = item.querySelector(".faq-btn");
-    const panel = item.querySelector(".faq-panel");
-    if (!btn || !panel) return;
-    btn.addEventListener("click", function () {
-      const isOpen = item.classList.contains("open");
-      document.querySelectorAll(".faq-item.open").forEach(function (other) {
-        other.classList.remove("open");
-        const ob = other.querySelector(".faq-btn");
-        const op = other.querySelector(".faq-panel");
-        if (ob) ob.setAttribute("aria-expanded", "false");
-        if (op) op.style.maxHeight = null;
+  function initReveal() {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const elements = all(".reveal");
+    const reveal = el => el.classList.remove("pending");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { reveal(entry.target); observer.unobserve(entry.target); }
       });
-      if (!isOpen) {
-        item.classList.add("open");
-        btn.setAttribute("aria-expanded", "true");
-        panel.style.maxHeight = panel.scrollHeight + "px";
-      }
-    });
-  });
-
-  // 6. Płynne animacje przy przewijaniu (z poszanowaniem prefers-reduced-motion)
-  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revealEls = document.querySelectorAll(".reveal");
-
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("visible"); });
-  } else {
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
+    }, {threshold: 0, rootMargin: "0px 0px 0px 0px"});
+    try {
+      elements.forEach(el => {
+        if (el.getBoundingClientRect().top > window.innerHeight) {
+          observer.observe(el);
+          el.classList.add("pending");
         }
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
-
-    revealEls.forEach(function (el) { observer.observe(el); });
+      // Awaria obserwatora nie może trwale ukryć treści.
+      window.setTimeout(() => { elements.forEach(reveal); observer.disconnect(); }, 12000);
+    } catch { elements.forEach(reveal); observer.disconnect(); }
   }
-
-  // 7. Przełącznik motywu (Auto / Jasny / Ciemny + nasłuch ustawień systemu)
-  function initThemeSwitcher() {
-    const STORAGE_KEY = "theme-mode";
-    const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-    const buttons = document.querySelectorAll("[data-theme-choice]");
-
-    function getSavedPref() {
-      try {
-        const val = localStorage.getItem(STORAGE_KEY);
-        if (val === "light" || val === "dark" || val === "auto") return val;
-      } catch (e) {}
-      return "auto";
-    }
-
-    function applyTheme(pref, persist) {
-      const resolved = pref === "auto" ? (mq && mq.matches ? "dark" : "light") : pref;
-      document.documentElement.setAttribute("data-theme", resolved);
-      document.documentElement.setAttribute("data-theme-pref", pref);
-      buttons.forEach(function (btn) {
+  function initTheme() {
+    const buttons = all("[data-theme-choice]");
+    if (!buttons.length) return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    let pref = root.getAttribute("data-theme-pref") || "auto";
+    if (!["auto", "light", "dark"].includes(pref)) pref = "auto";
+    function apply(value, persist = false) {
+      pref = value;
+      root.setAttribute("data-theme-pref", pref);
+      root.setAttribute("data-theme", pref === "auto" ? (media.matches ? "dark" : "light") : pref);
+      buttons.forEach(btn => {
         const active = btn.getAttribute("data-theme-choice") === pref;
         btn.setAttribute("aria-checked", String(active));
+        btn.tabIndex = active ? 0 : -1;
       });
-      if (persist) {
-        try { localStorage.setItem(STORAGE_KEY, pref); } catch (e) {}
-      }
+      if (persist) { try { localStorage.setItem("theme-mode", pref); } catch {} }
     }
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const choice = btn.getAttribute("data-theme-choice") || "auto";
-        applyTheme(choice, true);
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => apply(button.getAttribute("data-theme-choice"), true));
+      button.addEventListener("keydown", event => {
+        const offsets = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1};
+        if (!(event.key in offsets)) return;
+        event.preventDefault();
+        const target = buttons[(index + offsets[event.key] + buttons.length) % buttons.length];
+        apply(target.getAttribute("data-theme-choice"), true);
+        target.focus();
       });
     });
-
-    if (mq) {
-      const onSystemChange = function () {
-        if (getSavedPref() === "auto") applyTheme("auto", false);
-      };
-      if (mq.addEventListener) {
-        mq.addEventListener("change", onSystemChange);
-      } else if (mq.addListener) {
-        mq.addListener(onSystemChange);
-      }
-    }
-
-    applyTheme(getSavedPref(), false);
+    const changed = () => { if (pref === "auto") apply("auto"); };
+    if (media.addEventListener) media.addEventListener("change", changed);
+    else if (media.addListener) media.addListener(changed);
+    apply(pref);
+    root.classList.add("theme-ready");
   }
-
-  applyConfig();
-  initThemeSwitcher();
+  [initConfig, initNavigation, initPreview, initFaq, initTheme, initReveal].forEach(safely);
 })();

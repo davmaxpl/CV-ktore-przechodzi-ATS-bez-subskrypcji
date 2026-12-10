@@ -1,0 +1,35 @@
+# v1.1.0 (kandydat do wydania)
+
+- Linki zakupu i podglądu działają bez JS, FAQ używa details/summary.
+- Podgląd używa natywnego dialog, obsługuje Escape i powrót fokusu.
+- Klawiatura, motyw, fallback menu i animacji, ograniczenie zaufanych URL.
+- CSP i nagłówki, osobny katalog dist, optymalizacja grafik podczas budowania.
+- Testy statyczne i Playwright/axe oraz dokumentacja publikacji.
+
+## Weryfikacja
+
+Kontrole statyczne wykonane przez integrację GitHub; pełne testy Node, kompresja i testy przeglądarkowe wymagają instalacji zależności. Raport CI po uruchomieniu jest źródłem prawdy o wynikach. Nie wykonano transakcji ani publikacji. Google Fonts nadal zewnętrzne (brak zweryfikowanych lokalnych plików fontu); brak wygenerowanego lockfile do czasu instalacji zależności. Zrzuty referencyjne main i ocena czytelności WebP, pomiary Lighthouse, weryfikacja sprzedawcy i checkoutu pozostają wymaganiami przed scaleniem. Nie obniżać jakości podglądów tylko dla osiągnięcia 700 kB.
+
+# v1.2.0 (kandydat)
+
+Darmowa dwustronicowa checklista ATS, dwa osobne artykuły poradnikowe, canonical, sitemap.xml, robots.txt, testy i pakiet SEOhost v1.2. PDF udostępniany bez rejestracji. Nie dodano analityki ani nowych zależności.
+
+## Korekta redakcyjna v1.2
+
+Polskojęzyczne źródła w obu artykułach i darmowym PDF, zasady redakcyjne oraz automatyczna kontrola odnośników i zgodności PDF z generatorem.
+
+## v1.3.0 (kandydat)
+
+GA4 z dobrowolną zgodą, pomiar odsłon, artykułów, kliknięć PDF i zakupu, scroll 90%, UTM. Funkcje reklamowe wyłączone w kodzie. Podglądy bez pomiaru. Testy i instrukcja konfiguracji. Nie scalono main.
+
+## v1.3.1 (kandydat)
+
+Kompaktowy, responsywny pasek „Pliki cookies i prywatność” na dole widoku, osobna przestrzeń przewijania treści bez nakładki. Równe przyciski, szczegóły i ponowny wybór w stopce. Zachowano klucz, okres i warunki zgody GA4 oraz CSP. Podgląd Netlify demonstruje pasek bez pomiaru. Nowe testy geometrii, zakupu, dostępności i trwałości wyboru. Nie scalono main.
+
+## v1.3.2 (kandydat)
+
+Ultrakompaktowy pasek cookies z krótkim komunikatem, szczegółami i równorzędnymi przyciskami Odrzuć/Akceptuj. Nagłówek dostępny dla technologii asystujących; zachowano pełną informację, brak nakładki, mechanizm zgody i CSP. Dodano testy wysokości i dostępności. Podgląd wyłącznie demonstracyjny, bez GA4. Pakiet po sukcesie CI, bez scalenia main.
+
+## v1.3.3 (kandydat naprawczy)
+
+Osadzony Noto Sans i test renderowania 36 polskich glifów oraz obu stron PDF; naprawa blokady przewijania i kotwic w trybie paska cookies; favicon SVG/ICO, metadane Open Graph i miniatura z okładki; nagłówki H2 stopki i kolory przycisków zgodne z motywem; aktualizacja instrukcji publikacji. Bez zmian identyfikatora GA4, ustawień sprzedawcy, linków sprzedaży, produkcji i main. Ostateczne wyniki: GitHub Actions dla aktualnego commitu.

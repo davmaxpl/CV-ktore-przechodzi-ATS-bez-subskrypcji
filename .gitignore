@@ -1,0 +1,6 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+assets/downloads/checklista-ats.pdf
+pdf-report/
