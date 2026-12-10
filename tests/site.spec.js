@@ -8,8 +8,11 @@ test("treść i zakup bez JS",async({browser})=>{
   await expect(page.locator(".hero-copy")).toHaveCSS("opacity","1");
   await expect(page.locator("#navLinks")).toBeVisible();
   await expect(page.locator("[data-buy-btn]").first()).toHaveAttribute("href",/^https:\/\/www\.naffy\.io\//);
-  await page.locator("summary").first().click();
-  await expect(page.locator("details").first()).toHaveAttribute("open","");
+  await expect(page.locator("#analyticsConsent")).toBeHidden();
+  const faq=page.locator("#faq details.faq-item");
+  await expect(faq).toHaveCount(7);
+  await faq.first().locator("summary").click();
+  await expect(faq.first()).toHaveAttribute("open","");
   await ctx.close();
 });
 test("zakup: dwa poprawne linki, bez transakcji",async({page})=>{
@@ -30,11 +33,18 @@ test("menu, Escape i FAQ",async({page})=>{
   await page.keyboard.press("Escape");
   await expect(menu).toHaveAttribute("aria-expanded","false");
   await expect(menu).toBeFocused();
-  await page.locator("summary").nth(0).click();
-  await expect(page.locator("details").nth(0)).toHaveAttribute("open","");
-  await page.locator("summary").nth(1).click();
-  await expect(page.locator("details").nth(0)).not.toHaveAttribute("open","");
-  await expect(page.locator("details").nth(1)).toHaveAttribute("open","");
+  const faq=page.locator("#faq details.faq-item");
+  await expect(faq).toHaveCount(7);
+  const privacy=page.locator("#analyticsConsent details");
+  await expect(privacy).toBeVisible();
+  await privacy.locator("summary").click();
+  await expect(privacy).toHaveAttribute("open","");
+  await faq.nth(0).locator("summary").click();
+  await expect(faq.nth(0)).toHaveAttribute("open","");
+  await faq.nth(1).locator("summary").click();
+  await expect(faq.nth(0)).not.toHaveAttribute("open","");
+  await expect(faq.nth(1)).toHaveAttribute("open","");
+  await expect(privacy).toHaveAttribute("open","");
 });
 test("cztery podglądy, zamknięcie i powrót fokusu",async({page})=>{
   await page.goto("/");

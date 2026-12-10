@@ -42,3 +42,7 @@ Przebieg 46877522101 dla 11a5238 zakończył się sukcesem, łącznie z audytem 
 ## v1.3.0
 
 Dodano test statyczny oraz trzy scenariusze Playwright w trzech silnikach. Atrapą sprawdzamy zgodę, zdarzenia i wycofanie. Wymagana weryfikacja rzeczywista po publikacji oraz kontrola prywatności i ustawień GA4. Brak integracji purchase z Naffy.
+
+### Korekta testów FAQ (v1.3)
+
+Przebieg 48544684364 dla 62bc438: 39/45 Playwright, 6 nieudanych testów (dwa scenariusze FAQ w Chromium, Firefox, WebKit), wszystkie 9 scenariuszy analityki zaliczone, npm test i build zaliczone, npm audit 0 podatności. Netlify success. Przyczyna: ogólne selektory summary/details wybierały nowy panel prywatności zamiast FAQ. Testy ograniczono do #faq details.faq-item, zachowano wszystkie asercje i liczbę testów; dodano kontrolę 7 pytań, niezależności panelu prywatności i jego ukrycia bez JS. Kod produkcyjny, CSP, zgody, analityka i konfiguracja pakietu niezmienione. Nowy przebieg CI wymagany; pakiet SEOhost powstaje wyłącznie po pełnym sukcesie. Nie scalono main.
