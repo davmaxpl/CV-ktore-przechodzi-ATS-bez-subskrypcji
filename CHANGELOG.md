@@ -29,3 +29,7 @@ Kompaktowy, responsywny pasek „Pliki cookies i prywatność” na dole widoku,
 ## v1.3.2 (kandydat)
 
 Ultrakompaktowy pasek cookies z krótkim komunikatem, szczegółami i równorzędnymi przyciskami Odrzuć/Akceptuj. Nagłówek dostępny dla technologii asystujących; zachowano pełną informację, brak nakładki, mechanizm zgody i CSP. Dodano testy wysokości i dostępności. Podgląd wyłącznie demonstracyjny, bez GA4. Pakiet po sukcesie CI, bez scalenia main.
+
+## v1.3.3 (kandydat naprawczy)
+
+Osadzony Noto Sans i test renderowania 36 polskich glifów oraz obu stron PDF; naprawa blokady przewijania i kotwic w trybie paska cookies; favicon SVG/ICO, metadane Open Graph i miniatura z okładki; nagłówki H2 stopki i kolory przycisków zgodne z motywem; aktualizacja instrukcji publikacji. Bez zmian identyfikatora GA4, ustawień sprzedawcy, linków sprzedaży, produkcji i main. Ostateczne wyniki: GitHub Actions dla aktualnego commitu.

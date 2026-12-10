@@ -2,7 +2,7 @@
 
 Główny katalog repozytorium jest całkowicie samodzielną, statyczną stroną sprzedażową gotową do publikacji.
 
-> **Bezpieczeństwo produktu cyfrowego:** Pełny plik `CV-na-ktore-odpowiadaja-rekruterzy.pdf` oraz 5 plików `.docx` **NIE znajdują się** w katalogu `strona-sprzedazowa/`. Na stronie udostępniono wyłącznie zoptymalizowane obrazy podglądowe 4 stron demonstracyjnych oraz okładki.
+> **Bezpieczeństwo produktu cyfrowego:** Pełny plik `CV-na-ktore-odpowiadaja-rekruterzy.pdf` oraz 5 plików `.docx` **NIE znajdują się** w repozytorium i katalogu `dist/`. Na stronie udostępniono wyłącznie zoptymalizowane obrazy podglądowe 4 stron demonstracyjnych oraz okładki.
 
 ---
 
@@ -33,13 +33,15 @@ Otwórz plik `config.js` i uzupełnij:
   1. Połącz repozytorium z Netlify. Katalog bazowy to główny katalog repozytorium, komenda budowania `npm run build`, katalog publikacji `dist`.
   2. Pliki `netlify.toml` oraz `_headers` są już skonfigurowane.
 
-## Wersja 1.1: kontrola przed publikacją
+## Wersja 1.3.3: kontrola przed publikacją
 
 1. Zainstaluj Node.js 22 i wykonaj `npm install`.
 2. Uruchom `npm test` (kontrole statyczne) oraz `npm run build` (generowanie dist i optymalizacja grafik).
-3. Wykonaj `npx playwright install` i `npm run test:browser`.
+3. Zainstaluj Poppler (macOS: `brew install poppler`), wykonaj `npm run test:pdf`, `npx playwright install` i `npm run test:browser`.
 4. Porównaj stronę z main w obu motywach na telefonie, tablecie i komputerze. Sprawdź czytelność powiększonych obrazów.
 5. Zweryfikuj dane sprzedawcy, cenę i dokumenty Naffy oraz dostawę pełnego produktu niezależnie od testów technicznych.
 6. Nie publikuj bez zatwierdzenia podglądu. Przywrócenie poprzedniego wdrożenia w Netlify stanowi procedurę awaryjną.
 
 Cena i adres koszyka w config.js oraz statycznym HTML muszą być zgodne; test wykrywa rozbieżności. Google Fonts pozostaje do czasu przygotowania lokalnych licencjonowanych fontów. Katalog dist nie zawiera testów, źródeł narzędzi ani płatnego produktu.
+
+Darmowa checklista jest odtwarzana podczas `npm test` i `npm run build` z osadzonym Noto Sans. Wynik trafia do `dist/assets/downloads/`. Pakiet SEOhost: `SkuteczneCV_v1.3.3_SEOhost.zip` z udanego CI. Uzupełnienie danych sprzedawcy wymaga zweryfikowanych informacji i decyzji właściciela. Instrukcja: `deployment/SEOhost.md`. Sprawdź wizualnie oba rendery PDF i widoki Playwright; sam wynik automatyczny nie zastępuje przeglądu.

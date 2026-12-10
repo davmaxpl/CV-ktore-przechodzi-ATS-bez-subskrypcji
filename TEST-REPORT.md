@@ -56,3 +56,7 @@ Wynik wersji bazowej be59ef6: 12/12 statycznych, 45/45 Playwright, npm audit 0. 
 Baza ab72c6a: 13/13 statycznych, 54/54 Playwright, npm audit 0. Zmieniono układ i skrócono etykiety, zachowano wszystkie scenariusze i prywatność. Dodatkowy test w każdym silniku weryfikuje wysokość, obszary dotykowe, dostępne nazwy, szczegóły i obsługę klawiaturą. Pakiet SEOhost tylko po pełnym sukcesie CI. Realny pomiar GA4 do sprawdzenia na produkcji.
 
 Przebieg 48558605692: 13/13 statycznych, 54/57 Playwright, 0 podatności npm. Trzy niepowodzenia dotyczą limitu 112 px przy szerokości 390 px (114,03/114,10/113 px). Zmniejszono wyłącznie pionowy padding na telefonach z 5 do 3 px, zachowując obszary dotykowe 44 px, fonty, pełną informację, CSP i wszystkie wymagania testowe. Ponowne CI wymagane.
+
+## v1.3.3
+
+Zakres regresji: osadzanie fontów i mapa Unicode, kontrola treści i rzeczywistego renderu dwóch stron oraz 36 glifów Noto Sans Regular/Bold; geometria paska i nagłówka przy ponownym otwarciu ustawień i nawigacji z kotwicą (także przeładowanie), oba rozmiary viewport; nagłówki stopki, metadane społecznościowe, favicon i dostępność plików. Poppler oznaczał pole sub jako no mimo subset:true; wymagana jest rzeczywista obecność osadzonego fontu i mapy Unicode, poprawny tekst i raster, nie określony sposób nazwania podzbioru. Wyników CI nie deklarujemy przed zakończeniem testów. Dane sprzedawcy wymagają niezależnej weryfikacji. Przed publikacją obowiązkowy przegląd wizualny renderów PDF i podglądu oraz akceptacja właściciela.

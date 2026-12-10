@@ -21,3 +21,7 @@ Dokumentacja: https://developers.google.com/tag-platform/security/concepts/conse
 Pasek v1.3.1 znajduje się w osobnym wierszu widoku, nie nad treścią. Podgląd Netlify pokazuje pasek bez uruchamiania GA4; ustawienia zgody z v1.3.0 zachowują ważność.
 
 W v1.3.2 skrócono widoczny komunikat i umieszczono pełne wyjaśnienie w Szczegółach. Nagłówek jest dostępny dla czytników ekranu. Pola dotykowe decyzji mają co najmniej 44 px. Klucz zgody i mechanizm pomiaru pozostają niezmienione.
+
+## Wersja 1.3.3
+
+Naprawa blokady przewijania dokumentu i obsługi kotwic, również przy bezpośrednim wejściu z fragmentem URL. Klucz zgody, identyfikator pomiaru, CSP i zdarzenia GA4 bez zmian. Testy sprawdzają geometrię paska i nagłówka na telefonie i komputerze po kliknięciu kotwic i ponownym otwarciu ustawień. W podglądzie Netlify pomiar pozostaje wyłączony. Po wdrożeniu sprawdź odmowę, akceptację, wycofanie zgody i odbiór zdarzeń w prawdziwym GA4.
