@@ -75,7 +75,7 @@ export async function embedFonts(pdf){
   }
   throw Error("Nie znaleziono fontu "+stem);
  };
- const fonts=[await pdf.embedFont(await load("NotoSans_400Regular","400Regular"),{subset:true}),await pdf.embedFont(await load("NotoSans_700Bold","700Bold"),{subset:true})];
+ const fonts=[await pdf.embedFont(await load("NotoSans_400Regular","400Regular"),{subset:false}),await pdf.embedFont(await load("NotoSans_700Bold","700Bold"),{subset:false})];
  for(const font of fonts){const supported=new Set(font.getCharacterSet());for(const c of polish){if(!supported.has(c.codePointAt(0)))throw Error("Brak glifu "+c);}}
  return fonts;
 }

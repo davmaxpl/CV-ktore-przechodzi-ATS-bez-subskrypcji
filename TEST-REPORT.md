@@ -60,3 +60,5 @@ Przebieg 48558605692: 13/13 statycznych, 54/57 Playwright, 0 podatności npm. Tr
 ## v1.3.3
 
 Zakres regresji: osadzanie fontów i mapa Unicode, kontrola treści i rzeczywistego renderu dwóch stron oraz 36 glifów Noto Sans Regular/Bold; geometria paska i nagłówka przy ponownym otwarciu ustawień i nawigacji z kotwicą (także przeładowanie), oba rozmiary viewport; nagłówki stopki, metadane społecznościowe, favicon i dostępność plików. Poppler oznaczał pole sub jako no mimo subset:true; wymagana jest rzeczywista obecność osadzonego fontu i mapy Unicode, poprawny tekst i raster, nie określony sposób nazwania podzbioru. Wyników CI nie deklarujemy przed zakończeniem testów. Dane sprzedawcy wymagają niezależnej weryfikacji. Przed publikacją obowiązkowy przegląd wizualny renderów PDF i podglądu oraz akceptacja właściciela.
+
+Kolejny test rasteryzacji wykazał pusty glif ą mimo osadzonego podzbioru. Zmieniono generator na pełne osadzanie obu krojów Noto Sans (subset:false); test nadal wymaga niepustej rasteryzacji wszystkich 36 glifów i różnicy względem bazowych liter. Wynik pełnego osadzenia wymaga potwierdzenia w kolejnym CI.
