@@ -69,15 +69,18 @@ function choose(choice){
 }
 settings.hidden=false;settings.addEventListener("click",show);
 panel.querySelectorAll("[data-analytics-choice]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.analyticsChoice)));
-if(!valid){if(preview){document.querySelector("#analyticsMessage").textContent="Cookies analityczne Google Analytics do pomiaru ruchu. Podgląd bez pomiaru.";setPanel(true);}return;}
-const initial=read();if(initial==="allow")start();else{clearCookies();setPanel(initial!=="deny");}
+function resetDockedRoot(){
+ if(document.body.classList.contains("consent-docked")&&(window.scrollY||window.scrollX))window.scrollTo({top:0,left:0,behavior:"instant"});
+}
 function dockAnchor(hash){
  if(!document.body.classList.contains("consent-docked")||!hash)return;
  let target;try{target=document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return;}
  if(!target||!content.contains(target))return;
  const header=document.querySelector("#siteHeader");
  const offset=(header?.getBoundingClientRect().height||0)+12;
+ resetDockedRoot();
  content.scrollTo({top:content.scrollTop+target.getBoundingClientRect().top-content.getBoundingClientRect().top-offset,behavior:"instant"});
+ resetDockedRoot();
 }
 document.addEventListener("click",event=>{
  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!document.body.classList.contains("consent-docked"))return;
@@ -89,8 +92,21 @@ document.addEventListener("click",event=>{
  if(location.hash!==link.hash)history.pushState(null,"",link.hash);
  dockAnchor(link.hash);
 });
-window.addEventListener("hashchange",()=>dockAnchor(location.hash));
-if(!panel.hidden&&location.hash)requestAnimationFrame(()=>dockAnchor(location.hash));
+function alignFragment(){
+ if(!document.body.classList.contains("consent-docked"))return;
+ resetDockedRoot();
+ dockAnchor(location.hash);
+ requestAnimationFrame(()=>{resetDockedRoot();dockAnchor(location.hash);});
+}
+window.addEventListener("scroll",resetDockedRoot,{passive:true});
+window.addEventListener("hashchange",alignFragment);
+window.addEventListener("pageshow",alignFragment);
+if(!valid){
+ if(preview){document.querySelector("#analyticsMessage").textContent="Cookies analityczne Google Analytics do pomiaru ruchu. Podgląd bez pomiaru.";setPanel(true);alignFragment();}
+ return;
+}
+const initial=read();if(initial==="allow")start();else{clearCookies();setPanel(initial!=="deny");}
+if(!panel.hidden&&location.hash)alignFragment();
 window.addEventListener("storage",e=>{if(e.key===key||e.key===null){if(loaded&&read()!=="allow"){disable();location.reload();}else if(read()==="allow"){dismiss();start();}else setPanel(read()!=="deny");}});
 document.addEventListener("visibilitychange",()=>{if(loaded&&read()!=="allow"){disable();location.reload();}});
 document.addEventListener("click",e=>{const a=e.target.closest?.("a");if(!a)return;if(a.hasAttribute("data-checklist-download"))emit("checklist_download",{file_name:"checklista-ats.pdf"});if(a.hasAttribute("data-buy-btn"))emit("buy_click",{payment_provider:"naffy"});},{capture:true});

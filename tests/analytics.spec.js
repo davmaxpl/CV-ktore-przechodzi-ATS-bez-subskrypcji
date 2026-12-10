@@ -125,8 +125,8 @@ test("ultrakompaktowy pasek: wysokość, dostępność i pełne informacje",asyn
 async function dockInViewport(page){
  await expect.poll(()=>page.evaluate(()=>{
   const p=document.querySelector("#analyticsConsent").getBoundingClientRect(),h=document.querySelector("#siteHeader").getBoundingClientRect(),c=document.querySelector("#siteContent").getBoundingClientRect();
-  return Math.abs(window.scrollY)<=1&&Math.abs(h.top)<=1&&p.top>=0&&Math.abs(p.bottom-innerHeight)<=1&&Math.abs(c.bottom-p.top)<=1;
- })).toBeTruthy();
+  return {scrollY:Math.round(Math.abs(window.scrollY)),headerTop:Math.round(Math.abs(h.top)),panelAbove:Math.max(0,Math.ceil(-p.top)),bottomGap:Math.round(Math.abs(p.bottom-innerHeight)),contentGap:Math.round(Math.abs(c.bottom-p.top))};
+ })).toEqual({scrollY:0,headerTop:0,panelAbove:0,bottomGap:0,contentGap:0});
  await expect(page.locator("#analyticsConsent")).toBeInViewport();
  await expect(page.locator("#siteHeader")).toBeInViewport();
 }
@@ -163,6 +163,8 @@ test("regresja: kotwice nie przesuwają okna ani nagłówka przy otwartym pasku"
   await dockInViewport(page);
   await expect(page.locator("#oferta")).toBeInViewport();
   await page.goto("/#checklista");await dockInViewport(page);
+  await expect(page.locator("#checklista")).toBeInViewport();
+  await page.reload();await dockInViewport(page);
   await expect(page.locator("#checklista")).toBeInViewport();
   expect(urls).toEqual([]);
  }
