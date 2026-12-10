@@ -133,3 +133,13 @@ test("Blokada przewijania obejmuje html i body, a fokus nie przewija dokumentu",
  assert.match(css,/html\.consent-docked\{[^}]*overflow:(hidden|clip)/);
  assert.match(css,/body\.consent-docked\{[^}]*overflow:hidden/);
 });
+
+test("Metadane społecznościowe, favicon i nagłówki stopki",async()=>{
+ await access("favicon.svg");
+ for(const path of ["index.html","poradnik/cv-przyjazne-ats/index.html","poradnik/dopasowanie-cv/index.html"]){
+  const h=await readFile(path,"utf8");
+  for(const key of ["og:title","og:description","og:image","og:url"])assert.match(h,new RegExp('property="'+key+'" content="[^"]+"'));
+  assert.match(h,/href="\/favicon.svg"/);
+  assert.doesNotMatch(h.match(/<footer[\s\S]*?<\/footer>/)[0],/<h4\b/);
+ }
+});

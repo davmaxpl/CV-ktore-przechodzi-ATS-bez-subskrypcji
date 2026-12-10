@@ -115,6 +115,6 @@ test("a11y i zrzuty do przeglądu",async({page},info)=>{
     const results=await new AxeBuilder({page}).analyze();
     await info.attach("axe-"+theme,{body:JSON.stringify(results.violations,null,2),contentType:"application/json"});
     await info.attach("widok-"+theme,{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
-    expect.soft(results.violations.filter(v=>["critical","serious"].includes(v.impact))).toEqual([]);
+    expect.soft(results.violations.filter(v=>["critical","serious"].includes(v.impact)||v.id==="heading-order")).toEqual([]);
   }
 });

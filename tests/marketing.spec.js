@@ -39,7 +39,18 @@ test("nowe artykuły: oba motywy, kontrast i szerokość",async({page})=>{
       await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
       const results=await new AxeBuilder({page}).analyze();
-      expect(results.violations.filter(v=>["serious","critical"].includes(v.impact))).toEqual([]);
+      expect(results.violations.filter(v=>["serious","critical"].includes(v.impact)||v.id==="heading-order")).toEqual([]);
     }
   }
+});
+
+test("favicon i obraz Open Graph są dostępne w wyniku budowania",async({page,request})=>{
+ for(const path of ["/","/poradnik/cv-przyjazne-ats/","/poradnik/dopasowanie-cv/"]){
+  await page.goto(path);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content","https://skutecznecv.davmax.pl/assets/social-preview.jpg");
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href","/favicon.svg");
+ }
+ for(const [path,type] of [["/favicon.svg","image/svg+xml"],["/favicon.ico","image/x-icon"],["/assets/social-preview.jpg","image/jpeg"]]){
+  const r=await request.get(path);expect(r.ok()).toBeTruthy();expect(r.headers()["content-type"]).toContain(type);
+ }
 });
