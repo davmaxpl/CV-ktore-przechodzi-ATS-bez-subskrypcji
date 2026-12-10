@@ -71,7 +71,26 @@ settings.hidden=false;settings.addEventListener("click",show);
 panel.querySelectorAll("[data-analytics-choice]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.analyticsChoice)));
 if(!valid){if(preview){document.querySelector("#analyticsMessage").textContent="Cookies analityczne Google Analytics do pomiaru ruchu. Podgląd bez pomiaru.";setPanel(true);}return;}
 const initial=read();if(initial==="allow")start();else{clearCookies();setPanel(initial!=="deny");}
-if(!panel.hidden&&location.hash){requestAnimationFrame(()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:"start",behavior:"instant"});}catch{}});}
+function dockAnchor(hash){
+ if(!document.body.classList.contains("consent-docked")||!hash)return;
+ let target;try{target=document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return;}
+ if(!target||!content.contains(target))return;
+ const header=document.querySelector("#siteHeader");
+ const offset=(header?.getBoundingClientRect().height||0)+12;
+ content.scrollTo({top:content.scrollTop+target.getBoundingClientRect().top-content.getBoundingClientRect().top-offset,behavior:"instant"});
+}
+document.addEventListener("click",event=>{
+ if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!document.body.classList.contains("consent-docked"))return;
+ const link=event.target.closest?.('a[href^="#"]');
+ if(!link||!link.hash)return;
+ let target;try{target=document.getElementById(decodeURIComponent(link.hash.slice(1)));}catch{return;}
+ if(!target||!content.contains(target))return;
+ event.preventDefault();
+ if(location.hash!==link.hash)history.pushState(null,"",link.hash);
+ dockAnchor(link.hash);
+});
+window.addEventListener("hashchange",()=>dockAnchor(location.hash));
+if(!panel.hidden&&location.hash)requestAnimationFrame(()=>dockAnchor(location.hash));
 window.addEventListener("storage",e=>{if(e.key===key||e.key===null){if(loaded&&read()!=="allow"){disable();location.reload();}else if(read()==="allow"){dismiss();start();}else setPanel(read()!=="deny");}});
 document.addEventListener("visibilitychange",()=>{if(loaded&&read()!=="allow"){disable();location.reload();}});
 document.addEventListener("click",e=>{const a=e.target.closest?.("a");if(!a)return;if(a.hasAttribute("data-checklist-download"))emit("checklist_download",{file_name:"checklista-ats.pdf"});if(a.hasAttribute("data-buy-btn"))emit("buy_click",{payment_provider:"naffy"});},{capture:true});
