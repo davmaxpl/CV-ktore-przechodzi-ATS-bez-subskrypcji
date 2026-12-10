@@ -12,7 +12,8 @@
     "test:browser": "playwright test",
     "serve": "node scripts/serve.mjs",
     "generate:checklist": "node scripts/generate-checklist.mjs",
-    "pretest": "node scripts/generate-checklist.mjs"
+    "pretest": "node scripts/generate-checklist.mjs",
+    "test:pdf": "node scripts/test-pdf.mjs"
   },
   "dependencies": {
     "sharp": "0.35.6",

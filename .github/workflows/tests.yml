@@ -17,7 +17,10 @@ jobs:
       - name: Instalacja zależności
         id: npm_install
         run: npm install
+      - name: Zainstaluj renderer PDF
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: npm test
+      - run: npm run test:pdf
       - run: npm run build
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
@@ -36,6 +39,7 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            pdf-report/
             npm-audit.json
             package-lock.json
           if-no-files-found: warn
