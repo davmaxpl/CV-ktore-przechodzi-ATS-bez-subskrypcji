@@ -1,6 +1,6 @@
 # Publikacja strony sprzedażowej i podłączenie płatności (Netlify + Naffy / Easycart)
 
-Katalog `strona-sprzedazowa/` jest całkowicie samodzielną, statyczną stroną sprzedażową gotową do publikacji.
+Główny katalog repozytorium jest całkowicie samodzielną, statyczną stroną sprzedażową gotową do publikacji.
 
 > **Bezpieczeństwo produktu cyfrowego:** Pełny plik `CV-na-ktore-odpowiadaja-rekruterzy.pdf` oraz 5 plików `.docx` **NIE znajdują się** w katalogu `strona-sprzedazowa/`. Na stronie udostępniono wyłącznie zoptymalizowane obrazy podglądowe 4 stron demonstracyjnych oraz okładki.
 
@@ -17,7 +17,7 @@ Katalog `strona-sprzedazowa/` jest całkowicie samodzielną, statyczną stroną 
 
 ## Krok 2: Uzupełnij plik `config.js`
 
-Otwórz plik `strona-sprzedazowa/config.js` i uzupełnij:
+Otwórz plik `config.js` i uzupełnij:
 - `checkoutUrl` — wklej skopiowany link z Naffy lub Easycart,
 - `priceText` — wpisz wybraną cenę (np. `"49 zł"`),
 - dane sprzedawcy (`sellerName`, `sellerTaxInfo`, `sellerAddress`, `contactEmail`),
@@ -27,8 +27,19 @@ Otwórz plik `strona-sprzedazowa/config.js` i uzupełnij:
 
 - **Sposób A (najszybszy — Drag & Drop, 60 sekund):**
   1. Wejdź na [app.netlify.com/drop](https://app.netlify.com/drop).
-  2. Przeciągnij **wyłącznie folder `strona-sprzedazowa/`** (NIE cały katalog główny projektu!).
+  2. Uruchom `npm install` i `npm run build`, a następnie przeciągnij wyłącznie folder `dist/`.
   3. Po chwili strona działa pod adresem HTTPS (możesz podpiąć własną domenę).
 - **Sposób B (przez GitHub + Netlify):**
-  1. Wypchnij zawartość folderu `strona-sprzedazowa/` do repozytorium GitHub (lub ustaw w Netlify `Base directory: strona-sprzedazowa` i `Publish directory: strona-sprzedazowa`).
+  1. Połącz repozytorium z Netlify. Katalog bazowy to główny katalog repozytorium, komenda budowania `npm run build`, katalog publikacji `dist`.
   2. Pliki `netlify.toml` oraz `_headers` są już skonfigurowane.
+
+## Wersja 1.1: kontrola przed publikacją
+
+1. Zainstaluj Node.js 22 i wykonaj `npm install`.
+2. Uruchom `npm test` (kontrole statyczne) oraz `npm run build` (generowanie dist i optymalizacja grafik).
+3. Wykonaj `npx playwright install` i `npm run test:browser`.
+4. Porównaj stronę z main w obu motywach na telefonie, tablecie i komputerze. Sprawdź czytelność powiększonych obrazów.
+5. Zweryfikuj dane sprzedawcy, cenę i dokumenty Naffy oraz dostawę pełnego produktu niezależnie od testów technicznych.
+6. Nie publikuj bez zatwierdzenia podglądu. Przywrócenie poprzedniego wdrożenia w Netlify stanowi procedurę awaryjną.
+
+Cena i adres koszyka w config.js oraz statycznym HTML muszą być zgodne; test wykrywa rozbieżności. Google Fonts pozostaje do czasu przygotowania lokalnych licencjonowanych fontów. Katalog dist nie zawiera testów, źródeł narzędzi ani płatnego produktu.

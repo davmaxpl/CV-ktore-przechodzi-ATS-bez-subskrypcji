@@ -1,0 +1,27 @@
+# v1.1.0 (kandydat do wydania)
+
+- Linki zakupu i podglądu działają bez JS, FAQ używa details/summary.
+- Podgląd używa natywnego dialog, obsługuje Escape i powrót fokusu.
+- Klawiatura, motyw, fallback menu i animacji, ograniczenie zaufanych URL.
+- CSP i nagłówki, osobny katalog dist, optymalizacja grafik podczas budowania.
+- Testy statyczne i Playwright/axe oraz dokumentacja publikacji.
+
+## Weryfikacja
+
+Kontrole statyczne wykonane przez integrację GitHub; pełne testy Node, kompresja i testy przeglądarkowe wymagają instalacji zależności. Raport CI po uruchomieniu jest źródłem prawdy o wynikach. Nie wykonano transakcji ani publikacji. Google Fonts nadal zewnętrzne (brak zweryfikowanych lokalnych plików fontu); brak wygenerowanego lockfile do czasu instalacji zależności. Zrzuty referencyjne main i ocena czytelności WebP, pomiary Lighthouse, weryfikacja sprzedawcy i checkoutu pozostają wymaganiami przed scaleniem. Nie obniżać jakości podglądów tylko dla osiągnięcia 700 kB.
+
+# v1.2.0 (kandydat)
+
+Darmowa dwustronicowa checklista ATS, dwa osobne artykuły poradnikowe, canonical, sitemap.xml, robots.txt, testy i pakiet SEOhost v1.2. PDF udostępniany bez rejestracji. Nie dodano analityki ani nowych zależności.
+
+## Korekta redakcyjna v1.2
+
+Polskojęzyczne źródła w obu artykułach i darmowym PDF, zasady redakcyjne oraz automatyczna kontrola odnośników i zgodności PDF z generatorem.
+
+## v1.3.0 (kandydat)
+
+GA4 z dobrowolną zgodą, pomiar odsłon, artykułów, kliknięć PDF i zakupu, scroll 90%, UTM. Funkcje reklamowe wyłączone w kodzie. Podglądy bez pomiaru. Testy i instrukcja konfiguracji. Nie scalono main.
+
+## v1.3.1 (kandydat)
+
+Kompaktowy, responsywny pasek „Pliki cookies i prywatność” na dole widoku, osobna przestrzeń przewijania treści bez nakładki. Równe przyciski, szczegóły i ponowny wybór w stopce. Zachowano klucz, okres i warunki zgody GA4 oraz CSP. Podgląd Netlify demonstruje pasek bez pomiaru. Nowe testy geometrii, zakupu, dostępności i trwałości wyboru. Nie scalono main.

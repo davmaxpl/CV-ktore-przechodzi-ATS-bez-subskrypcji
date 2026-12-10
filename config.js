@@ -6,6 +6,7 @@
  * Pełne pliki wgraj wyłącznie do swojej platformy sprzedażowej (Naffy / Easycart).
  */
 window.EBOOK_CONFIG = {
+  analyticsMeasurementId: "G-97DPZ2VWJG",
   // 1. LINK DO BEZPIECZNEGO KOSZYKA NAFFY
   checkoutUrl: "https://www.naffy.io/davmaxdesign/cv-na-ktore-odpowiadaja-rekruterzy-3qt",
 

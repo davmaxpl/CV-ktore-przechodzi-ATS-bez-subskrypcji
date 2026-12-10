@@ -1,0 +1,52 @@
+# Raport weryfikacji v1.1.0
+
+Kontrole statyczne na treści odczytanej z GitHub: 16/16.
+
+* OK: 2 linki zakupowe zgodne z config
+* OK: cena HTML zgodna z config
+* OK: unikalne id
+* OK: wszystkie kotwice
+* OK: 4 podglądy linki
+* OK: 7 FAQ details/summary
+* OK: zasoby istnieją
+* OK: brak inline script/style
+* OK: nagłówki bezpieczeństwa
+* OK: domyślnie widoczna treść
+* OK: bez zmian palety root
+* OK: bez zmian nagłówków H1/H2
+* OK: brak pełnego produktu
+* OK: 7 oryginalnych grafik
+* OK: natywny dialog
+* OK: skrypty odwołane
+
+Nie wykonano npm test ani testów przeglądarkowych lokalnie: środowisko nie może pobrać repozytorium i zależności z sieci. Workflow ma wykonać testy na GitHub. Nie wykonano pomiarów Lighthouse, wizualnego porównania z main ani zakupu w Naffy. Grafiki zostaną przetworzone podczas build, rozmiar i czytelność wymagają sprawdzenia. Font pozostaje z Google Fonts. Wymagany przegląd danych sprzedawcy, praw konsumenta, zgodności ceny i faktycznej dostawy w Naffy. Brak lockfile do czasu instalacji pakietów. Brak zgody na scalanie automatyczne.
+
+## Wyniki CI z 1 grudnia 2026 (commit 5af6572)
+
+Przebieg 46735018106: npm install OK, npm test 8/8, build OK. Grafiki: 653212 B (oryginały 1436740 B, ok. 54,5% redukcji). Netlify Deploy Preview: success. Instalacja przeglądarek zakończyła się błędem: Ubuntu 26.04 nie jest obsługiwane przez Playwright 1.51.1. Testy przeglądarkowe pominięto. npm zgłosił 3 podatności high bez szczegółowej listy.
+
+Korekta: runner przypięty do Ubuntu 24.04, Playwright zaktualizowany do 1.58.2 (zawiera poprawkę CVE-2025-59288), dodano audyt npm i artefakty lockfile oraz raportu. Weryfikacja nowego commitu oczekuje na CI. Nie obniżono wymagań testów i nie zmieniono wyglądu strony. Brak scalenia z main.
+
+## Wyniki commitu d8573d7
+
+Przebieg 46737505408: instalacja przeglądarek OK, 23/27 Playwright, 4 błędy: Chromium FAQ bez JS timeout, kontrast axe w trzech silnikach. Audyt: 1 high; JSON nie był widoczny w logach. Zmieniono odcienie tekstu dla kontrastu, usunięto przejście koloru tła nagłówka i płynne przewijanie bez JS. sharp 0.35.6 zastępuje 0.33.5 ze względu na opublikowane advisories (https://github.com/lovell/sharp/security/advisories/GHSA-wq5f-xc86-pv6w). Dokładny wynik audytu będzie widoczny w kolejnych logach. Dodano generowanie pakietu SEOhost tylko po sukcesie wszystkich kontroli. Nie scalono main.
+
+## v1.2
+
+Bazą jest bd8fdf0: 8/8 testów statycznych, 27/27 Playwright, 0 podatności npm. Dwa nowe testy statyczne i trzy testy Playwright w każdym z trzech silników sprawdzają nowy PDF, poradniki, canonical, sitemapę, nawigację bez JS oraz dostępność. Nowa wersja wymaga wyników CI. Odtworzono PDF z tych samych 15 punktów (zmieniono układ techniczny i krój PDF na Helvetica; oryginalnego binarnego PDF nie można bezpośrednio przekazać integracją). Wymagana kontrola wizualna PDF i podglądu przed publikacją. Nie scalono main.
+
+## Lokalizacja źródeł na Polskę
+
+Przebieg 46877522101 dla 11a5238 zakończył się sukcesem, łącznie z audytem i pakietem SEOhost. Zmieniono źródła w obu artykułach i PDF na polskojęzyczne, zapisano zasady redakcyjne i dodano test zakresu źródeł oraz zgodności PDF z generatorem. Nowe CI oczekuje na wynik. Nie zmieniono stylów ani procesu płatności.
+
+## v1.3.0
+
+Dodano test statyczny oraz trzy scenariusze Playwright w trzech silnikach. Atrapą sprawdzamy zgodę, zdarzenia i wycofanie. Wymagana weryfikacja rzeczywista po publikacji oraz kontrola prywatności i ustawień GA4. Brak integracji purchase z Naffy.
+
+### Korekta testów FAQ (v1.3)
+
+Przebieg 48544684364 dla 62bc438: 39/45 Playwright, 6 nieudanych testów (dwa scenariusze FAQ w Chromium, Firefox, WebKit), wszystkie 9 scenariuszy analityki zaliczone, npm test i build zaliczone, npm audit 0 podatności. Netlify success. Przyczyna: ogólne selektory summary/details wybierały nowy panel prywatności zamiast FAQ. Testy ograniczono do #faq details.faq-item, zachowano wszystkie asercje i liczbę testów; dodano kontrolę 7 pytań, niezależności panelu prywatności i jego ukrycia bez JS. Kod produkcyjny, CSP, zgody, analityka i konfiguracja pakietu niezmienione. Nowy przebieg CI wymagany; pakiet SEOhost powstaje wyłącznie po pełnym sukcesie. Nie scalono main.
+
+## v1.3.1
+
+Wynik wersji bazowej be59ef6: 12/12 statycznych, 45/45 Playwright, npm audit 0. Zmieniono układ paska na osobną przestrzeń, zachowując istniejące testy. Dodano testy geometrii i klikalności przed wyborem, obu motywów, ustawień i przewijania. Weryfikacja nowego commitu przez CI; pakiet wyłącznie po pełnym sukcesie. Realny odbiór zdarzeń GA4 wymaga kontroli na produkcji. Nie scalono main.
