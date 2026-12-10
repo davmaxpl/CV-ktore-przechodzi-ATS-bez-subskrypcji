@@ -45,13 +45,15 @@ test("Brak plików płatnego produktu w katalogu grafik",async()=>{
 });
 
 test("Darmowy PDF i artykuły mają prawidłowe odnośniki",async()=>{
-  const pdf=await readFile("assets/downloads/checklista-ats.pdf","ascii");
-  assert.ok(pdf.startsWith("%PDF-1.4"));
-  assert.match(pdf,/\/Count 2\b/);
-  const xref=Number(pdf.match(/startxref\n(\d+)/)[1]);
-  assert.equal(pdf.slice(xref,xref+4),"xref");
-  const xrefLines=pdf.slice(xref).split("\n").slice(3,13);
-  for(let i=0;i<xrefLines.length;i++) assert.ok(pdf.slice(Number(xrefLines[i].slice(0,10))).startsWith((i+1)+" 0 obj"));
+  const {PDFDocument,PDFName,PDFArray,PDFDict,PDFString}=await import("pdf-lib");
+  const bytes=await readFile("assets/downloads/checklista-ats.pdf");
+  assert.match(bytes.subarray(0,8).toString(),/^%PDF-1\.[47]$/);
+  const pdf=await PDFDocument.load(bytes);
+  assert.equal(pdf.getPageCount(),2);
+  const annots=pdf.getPages()[1].node.lookup(PDFName.of("Annots"),PDFArray);
+  assert.equal(annots.size(),1);
+  const action=annots.lookup(0,PDFDict).lookup(PDFName.of("A"),PDFDict);
+  assert.equal(action.lookup(PDFName.of("URI"),PDFString).decodeText(),"https://skutecznecv.davmax.pl/");
   assert.match(html,/data-checklist-download href="\/assets\/downloads\/checklista-ats\.pdf" download=/);
   for (const slug of ["cv-przyjazne-ats","dopasowanie-cv"]) {
     const article=await readFile("poradnik/"+slug+"/index.html","utf8");

@@ -1,4 +1,7 @@
 import {writeFile,mkdir,readFile} from "node:fs/promises";
+import {pathToFileURL} from "node:url";
+import {PDFDocument,PDFString,rgb} from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
 const entries=[
   [
     "Sprawdź instrukcję pracodawcy",
@@ -61,17 +64,38 @@ const entries=[
     "Zachowaj kopię wysłanego CV oraz informację, na które stanowisko aplikujesz."
   ]
 ];
-function makePdf(entries){
- const pl="ąćęłńóśźżĄĆĘŁŃÓŚŹŻ",glyphs="aogonek cacute eogonek lslash nacute oacute sacute zacute zdotaccent Aogonek Cacute Eogonek Lslash Nacute Oacute Sacute Zacute Zdotaccent".split(" ");
- const hex=(n,l=2)=>n.toString(16).toUpperCase().padStart(l,"0");
- const encode=s=>Array.from(s,c=>{let i=pl.indexOf(c);if(i>=0)return hex(128+i);let n=c.charCodeAt(0);if(n<32||n>126)throw Error("Unsupported glyph "+c);return hex(n)}).join("");
- const wrap=(s,max=83)=>{let lines=[],line="";for(const word of s.split(" ")){if(line&&line.length+word.length+1>max){lines.push(line);line=word}else line+=(line?" ":"")+word}if(line)lines.push(line);return lines};
- const cmap="/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Polish def\n/CMapType 2 def\n1 begincodespacerange\n<00> <FF>\nendcodespacerange\n1 beginbfrange\n<20> <7E> <0020>\nendbfrange\n18 beginbfchar\n"+Array.from(pl,(c,i)=>`<${hex(128+i)}> <${hex(c.charCodeAt(0),4)}>`).join("\n")+"\nendbfchar\nendcmap\nCMapName currentdict /CMap defineresource pop\nend end";
- const stream=s=>`<< /Length ${s.length} >>\nstream\n${s}\nendstream`;
- const font=face=>`<< /Type /Font /Subtype /Type1 /BaseFont /${face} /Encoding << /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /${glyphs.join(" /")}] >> /ToUnicode 6 0 R >>`;
- const pages=[];
+
+const polish="ąćęłńóśźżĄĆĘŁŃÓŚŹŻ";
+export async function embedFonts(pdf){
+ pdf.registerFontkit(fontkit);
+ const load=async(stem,folder)=>{
+  const root=new URL("../node_modules/@expo-google-fonts/noto-sans/",import.meta.url);
+  for(const name of [folder+"/"+stem+".ttf",stem+".ttf"]){
+   try{return await readFile(new URL(name,root));}catch(e){if(e.code!=="ENOENT")throw e;}
+  }
+  throw Error("Nie znaleziono fontu "+stem);
+ };
+ const fonts=[await pdf.embedFont(await load("NotoSans_400Regular","400Regular"),{subset:true}),await pdf.embedFont(await load("NotoSans_700Bold","700Bold"),{subset:true})];
+ for(const font of fonts){const supported=new Set(font.getCharacterSet());for(const c of polish){if(!supported.has(c.codePointAt(0)))throw Error("Brak glifu "+c);}}
+ return fonts;
+}
+const rgbOf=s=>rgb(...s.split(" ").map(Number));
+export async function makePdf(){
+ const pdf=await PDFDocument.create({updateMetadata:false});
+ pdf.setTitle("Skuteczne CV: Checklista ATS");pdf.setAuthor("DAVMAX Design");
+ pdf.setCreationDate(new Date("2026-12-10T00:00:00Z"));pdf.setModificationDate(new Date("2026-12-10T00:00:00Z"));
+ const [regular,boldFont]=await embedFonts(pdf);
+ const wrap=(s)=>{let lines=[],line="";for(const word of s.split(" ")){const next=line?line+" "+word:word;if(line&&regular.widthOfTextAtSize(next,10)>477){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;};
  for(let page=0;page<2;page++){
-  const ops=[];const rect=(x,y,w,h,color)=>ops.push(`${color} rg ${x} ${y} ${w} ${h} re f`);const stroke=(x,y,w,h)=>ops.push(`0.04 0.33 0.41 RG 0.8 w ${x} ${y} ${w} ${h} re S`);const text=(x,y,s,size=11,bold=false,col="0.09 0.15 0.19")=>ops.push(`${col} rg BT /${bold?"F2":"F1"} ${size} Tf 1 0 0 1 ${x} ${y} Tm <${encode(s)}> Tj ET`);const line=(x,y,x2,y2)=>ops.push(`0.72 0.79 0.83 RG 0.6 w ${x} ${y} m ${x2} ${y2} l S`);
+  const p=pdf.addPage([595,842]);
+  const rect=(x,y,w,h,col)=>p.drawRectangle({x,y,width:w,height:h,color:rgbOf(col)});
+  const stroke=(x,y,w,h)=>p.drawRectangle({x,y,width:w,height:h,borderColor:rgbOf("0.04 0.33 0.41"),borderWidth:.8});
+  const text=(x,y,s,size=11,bold=false,col="0.09 0.15 0.19")=>{
+   const font=bold?boldFont:regular;
+   if(x+font.widthOfTextAtSize(s,size)>555.5)throw Error("Tekst przekracza margines: "+s);
+   p.drawText(s,{x,y,size,font,color:rgbOf(col)});
+  };
+  const line=(x,y,x2,y2)=>p.drawLine({start:{x,y},end:{x:x2,y:y2},thickness:.6,color:rgbOf("0.72 0.79 0.83")});
   rect(0,0,595,842,"0.97 0.98 0.98");rect(0,792,595,50,"0.04 0.33 0.41");
   text(40,812,"SKUTECZNE CV / DAVMAX DESIGN",12,true,"1 1 1");
   text(40,767,page===0?"01 / 02   PRZYGOTOWANIE DOKUMENTU":"02 / 02   OSTATNIA KONTROLA",10,true,"0.03 0.37 0.48");
@@ -98,17 +122,16 @@ function makePdf(entries){
   }
   text(40,38,"ATS wspiera rekrutację. Lista nie gwarantuje odczytu ani zaproszenia na rozmowę.",9);
   line(40,27,555,27);text(40,13,"DARMOWY MATERIAŁ / DO SAMODZIELNEJ PRACY",8,true);text(540,13,`${page+1}/2`,8,true);
-  pages.push(ops.join("\n"));
+
+  if(page===1){
+   const ref=pdf.context.register(pdf.context.obj({Type:"Annot",Subtype:"Link",Rect:[52,81,532,107],Border:[0,0,0],A:{S:"URI",URI:PDFString.of("https://skutecznecv.davmax.pl/")}}));
+   p.node.addAnnot(ref);
+  }
  }
- const objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R 7 0 R] /Count 2 >>","<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 8 0 R >>",font("Helvetica"),font("Helvetica-Bold"),stream(cmap),"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 9 0 R /Annots [10 0 R] >>",stream(pages[0]),stream(pages[1]),"<< /Type /Annot /Subtype /Link /Rect [52 81 532 107] /Border [0 0 0] /A << /S /URI /URI (https://skutecznecv.davmax.pl/) >> >>"];
- let pdf="%PDF-1.4\n",offsets=[0];for(let i=0;i<objs.length;i++){offsets.push(pdf.length);pdf+=`${i+1} 0 obj\n${objs[i]}\nendobj\n`}
- const xref=pdf.length;pdf+=`xref\n0 ${offsets.length}\n0000000000 65535 f \n`+offsets.slice(1).map(o=>`${String(o).padStart(10,"0")} 00000 n \n`).join("")+`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;return pdf;
+ return Buffer.from(await pdf.save({useObjectStreams:false,addDefaultPage:false,updateFieldAppearances:false}));
 }
-const generated=makePdf(entries);
-const path="assets/downloads/checklista-ats.pdf";
-if(process.argv.includes("--check")){
-  if(await readFile(path,"ascii")!==generated)throw new Error("PDF nie odpowiada generatorowi");
-}else{
-  await mkdir("assets/downloads",{recursive:true});
-  await writeFile(path,generated,"ascii");
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const generated=await makePdf(),path="assets/downloads/checklista-ats.pdf";
+ if(process.argv.includes("--check")){if(!(await readFile(path)).equals(generated))throw Error("PDF nie odpowiada generatorowi");}
+ else{await mkdir("assets/downloads",{recursive:true});await writeFile(path,generated);}
 }

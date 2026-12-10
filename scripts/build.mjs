@@ -1,6 +1,8 @@
 import { mkdir, readFile, readdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
+import {execFileSync} from "node:child_process";
+execFileSync(process.execPath,["scripts/generate-checklist.mjs"],{stdio:"inherit"});
 const out = "dist";
 await rm(out,{recursive:true,force:true});
 await mkdir(out+"/assets/img",{recursive:true});

@@ -6,11 +6,11 @@ test("darmowa checklista jest prawdziwym PDF i pobiera się",async({page,request
   const response=await request.get("/assets/downloads/checklista-ats.pdf");
   expect(response.ok()).toBeTruthy();
   expect(response.headers()["content-type"]).toContain("application/pdf");
-  expect((await response.body()).subarray(0,8).toString()).toBe("%PDF-1.4");
+  expect((await response.body()).subarray(0,8).toString()).toMatch(/^%PDF-1\.[47]$/);
   const link=page.locator("[data-checklist-download]").first();
   const [download]=await Promise.all([page.waitForEvent("download"),link.click()]);
   expect(download.suggestedFilename()).toMatch(/\.pdf$/);
-  expect((await readFile(await download.path())).subarray(0,8).toString()).toBe("%PDF-1.4");
+  expect((await readFile(await download.path())).subarray(0,8).toString()).toMatch(/^%PDF-1\.[47]$/);
 });
 test("artykuły, SEO i powrót do oferty bez JavaScript",async({browser})=>{
   const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});
