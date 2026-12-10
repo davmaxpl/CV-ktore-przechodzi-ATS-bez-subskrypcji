@@ -131,7 +131,7 @@ test("Pasek cookies w osobnym wierszu po treści na każdej stronie",async()=>{
 
 test("Blokada przewijania obejmuje html i body, a fokus nie przewija dokumentu",()=>{
  assert.match(css,/html\.consent-docked\{[^}]*overflow:(hidden|clip)/);
- assert.match(css,/body\.consent-docked\{[^}]*overflow:hidden/);
+ assert.match(css,/body\.consent-docked\{[^}]*overflow:clip/);
 });
 
 test("Metadane społecznościowe, favicon i nagłówki stopki",async()=>{

@@ -1741,7 +1741,7 @@ html:not(.menu-ready) { scroll-behavior: auto; }
 /* v1.3.3: ultrakompaktowy pasek, osobna przestrzeń zamiast nakładki */
 .analytics-consent[hidden],.analytics-settings[hidden],#analyticsStatus[hidden]{display:none!important}
 html.consent-docked{height:100%;overflow:clip;overscroll-behavior:none;scroll-behavior:auto}
-body.consent-docked{position:fixed;inset:0;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+body.consent-docked{position:fixed;inset:0;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:clip;overscroll-behavior:none}
 body.consent-docked #siteContent{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-top:85px}
 body.consent-docked.modal-open #siteContent{overflow:hidden}
 .analytics-consent{min-width:0;background:var(--bg-surface);border-top:1px solid var(--border);padding:5px 0 calc(5px + env(safe-area-inset-bottom,0px));max-height:45vh;max-height:45dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 -4px 16px rgba(8,68,87,.08)}

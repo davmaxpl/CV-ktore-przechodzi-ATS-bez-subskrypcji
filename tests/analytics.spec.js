@@ -125,8 +125,8 @@ test("ultrakompaktowy pasek: wysokość, dostępność i pełne informacje",asyn
 async function dockInViewport(page){
  await expect.poll(()=>page.evaluate(()=>{
   const p=document.querySelector("#analyticsConsent").getBoundingClientRect(),h=document.querySelector("#siteHeader").getBoundingClientRect(),c=document.querySelector("#siteContent").getBoundingClientRect();
-  return {scrollY:Math.round(Math.abs(window.scrollY)),headerTop:Math.round(Math.abs(h.top)),panelAbove:Math.max(0,Math.ceil(-p.top)),bottomGap:Math.round(Math.abs(p.bottom-innerHeight)),contentGap:Math.round(Math.abs(c.bottom-p.top))};
- })).toEqual({scrollY:0,headerTop:0,panelAbove:0,bottomGap:0,contentGap:0});
+  return {scrollY:Math.round(Math.abs(window.scrollY)),htmlScroll:Math.round(Math.abs(document.documentElement.scrollTop)),bodyScroll:Math.round(Math.abs(document.body.scrollTop)),bodyTop:Math.round(Math.abs(document.body.getBoundingClientRect().top)),headerTop:Math.round(Math.abs(h.top)),panelAbove:Math.max(0,Math.ceil(-p.top)),bottomGap:Math.round(Math.abs(p.bottom-innerHeight)),contentGap:Math.round(Math.abs(c.bottom-p.top))};
+ })).toEqual({scrollY:0,htmlScroll:0,bodyScroll:0,bodyTop:0,headerTop:0,panelAbove:0,bottomGap:0,contentGap:0});
  await expect(page.locator("#analyticsConsent")).toBeInViewport();
  await expect(page.locator("#siteHeader")).toBeInViewport();
 }
@@ -167,5 +167,23 @@ test("regresja: kotwice nie przesuwają okna ani nagłówka przy otwartym pasku"
   await page.reload();await dockInViewport(page);
   await expect(page.locator("#checklista")).toBeInViewport();
   expect(urls).toEqual([]);
+ }
+});
+
+test("regresja: bezpośrednia kotwica w nowym dokumencie i po przywróceniu historii",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});const urls=await mock(page);
+ for(const [width,height] of [[1440,900],[390,844]]){
+  await page.setViewportSize({width,height});
+  await page.goto("/?utm_source=facebook&utm_medium=organic_social&utm_campaign=checklista_ats#checklista");
+  await dockInViewport(page);
+  await expect(page.locator("#checklista")).toBeInViewport();
+  await page.evaluate(()=>{document.body.scrollTop=85;document.documentElement.scrollTop=85;});
+  await dockInViewport(page);
+  await page.goto("/poradnik/cv-przyjazne-ats/");
+  await dockInViewport(page);
+  await page.goBack();
+  await dockInViewport(page);
+  await expect(page.locator("#checklista")).toBeInViewport();
+  expect(urls).toEqual([]);expect(await entries(page)).toEqual([]);
  }
 });

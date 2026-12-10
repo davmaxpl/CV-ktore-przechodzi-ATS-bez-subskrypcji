@@ -70,7 +70,11 @@ function choose(choice){
 settings.hidden=false;settings.addEventListener("click",show);
 panel.querySelectorAll("[data-analytics-choice]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.analyticsChoice)));
 function resetDockedRoot(){
- if(document.body.classList.contains("consent-docked")&&(window.scrollY||window.scrollX))window.scrollTo({top:0,left:0,behavior:"instant"});
+ if(!document.body.classList.contains("consent-docked"))return;
+ // Chromium may scroll the fixed body itself during native fragment navigation.
+ // Only siteContent is intended to be a scroll container.
+ for(const el of [document.documentElement,document.body]){if(el.scrollTop||el.scrollLeft)el.scrollTo({top:0,left:0,behavior:"instant"});}
+ if(window.scrollY||window.scrollX)window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 function dockAnchor(hash){
  if(!document.body.classList.contains("consent-docked")||!hash)return;
@@ -99,6 +103,7 @@ function alignFragment(){
  requestAnimationFrame(()=>{resetDockedRoot();dockAnchor(location.hash);});
 }
 window.addEventListener("scroll",resetDockedRoot,{passive:true});
+document.body.addEventListener("scroll",resetDockedRoot,{passive:true});
 window.addEventListener("hashchange",alignFragment);
 window.addEventListener("pageshow",alignFragment);
 if(!valid){
