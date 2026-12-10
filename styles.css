@@ -1738,24 +1738,24 @@ html:not(.menu-ready) { scroll-behavior: auto; }
 @media (min-width:721px) { .nav-links { gap: 14px; } }
 @media (max-width:720px) { .marketing-panel, .marketing-guides { grid-template-columns: 1fr; gap: 16px; } .marketing-panel, .marketing-guide, .article-cta { padding: 20px; } .marketing-panel .btn, .article-cta .btn { max-width: 100%; text-align: center; } }
 
-/* v1.3.1: kompaktowy pasek, osobna przestrzeń zamiast nakładki */
+/* v1.3.2: ultrakompaktowy pasek, osobna przestrzeń zamiast nakładki */
 .analytics-consent[hidden],.analytics-settings[hidden],#analyticsStatus[hidden]{display:none!important}
 body.consent-docked{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
 body.consent-docked #siteContent{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-top:85px}
 body.consent-docked.modal-open #siteContent{overflow:hidden}
-.analytics-consent{min-width:0;background:var(--bg-surface);border-top:1px solid var(--border);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));max-height:45vh;max-height:45dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 -4px 16px rgba(8,68,87,.08)}
-.analytics-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px}
-.analytics-copy{min-width:0}
-.analytics-consent h2{font-size:1rem;line-height:1.35;color:var(--ink-900);margin:0 0 3px}
-.analytics-consent p{font-size:.85rem;line-height:1.45;color:var(--ink-700);margin:0;overflow-wrap:anywhere}
-.analytics-details,#analyticsStatus{grid-column:1/-1}
+.analytics-consent{min-width:0;background:var(--bg-surface);border-top:1px solid var(--border);padding:5px 0 calc(5px + env(safe-area-inset-bottom,0px));max-height:45vh;max-height:45dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 -4px 16px rgba(8,68,87,.08)}
+.analytics-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}
+.analytics-copy{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center}
+.analytics-consent p{font-size:.85rem;line-height:1.35;color:var(--ink-700);margin:0;overflow-wrap:anywhere}
+.analytics-details[open],#analyticsStatus{grid-column:1/-1}
+.analytics-details:not([open]) summary{white-space:nowrap}
 .analytics-consent details{font-size:.82rem;line-height:1.45;color:var(--ink-900)}
 .analytics-consent details p{padding:5px 0}
-.analytics-consent summary{cursor:pointer;font-weight:700;color:var(--eyebrow-text);min-height:26px;padding:3px 0}
+.analytics-consent summary{cursor:pointer;font-weight:700;color:var(--eyebrow-text);min-height:24px;padding:2px 0}
 .analytics-consent a{color:var(--eyebrow-text)}
-.analytics-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
-.analytics-choice{font:inherit;font-size:.86rem;font-weight:700;line-height:1.25;min-height:44px;padding:8px 12px;border:2px solid #0b5368;border-radius:8px;color:#fff;background:#0b5368;cursor:pointer;overflow-wrap:anywhere}
+.analytics-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
+.analytics-choice{font:inherit;font-size:.86rem;font-weight:700;line-height:1.25;min-height:44px;min-width:88px;padding:6px 12px;border:2px solid #0b5368;border-radius:8px;color:#fff;background:#0b5368;cursor:pointer;overflow-wrap:anywhere}
 .analytics-choice:hover{background:#084457;border-color:#084457}
 .analytics-choice:focus-visible,.analytics-settings:focus-visible,.analytics-consent summary:focus-visible{outline:3px solid #22a8d8;outline-offset:2px}
 .analytics-settings{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0 0 12px;text-decoration:underline;text-align:left;cursor:pointer}
-@media(max-width:720px){.analytics-consent .container{padding-inline:12px}.analytics-layout{grid-template-columns:minmax(0,1fr);gap:6px}.analytics-actions{width:100%}.analytics-choice{padding-inline:6px}}
+@media(max-width:720px){.analytics-consent .container{padding-inline:12px}.analytics-layout{grid-template-columns:minmax(0,1fr);gap:4px}.analytics-actions{width:100%}.analytics-choice{padding-inline:6px}}

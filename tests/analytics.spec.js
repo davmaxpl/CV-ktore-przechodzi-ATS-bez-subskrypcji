@@ -96,3 +96,28 @@ test("pomiar scroll 90 po zamknięciu paska i bez dublowania",async({page})=>{
  await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"}));
  expect((await entries(page)).filter(e=>e[0]==="event"&&e[1]==="scroll_90")).toHaveLength(1);
 });
+
+test("ultrakompaktowy pasek: wysokość, dostępność i pełne informacje",async({page},info)=>{
+ await page.emulateMedia({reducedMotion:"reduce",colorScheme:"light"});
+ const urls=await mock(page);
+ for(const [width,height,max] of [[320,568,128],[390,844,112],[1440,900,64]]){
+  await page.setViewportSize({width,height});await page.goto("/");
+  const panel=page.locator("#analyticsConsent"),title=panel.getByRole("heading",{name:"Pliki cookies i prywatność"});
+  await expect(title).toHaveClass("sr-only");
+  await expect(panel).toHaveAccessibleName("Pliki cookies i prywatność");
+  await expect(panel).toHaveAccessibleDescription(/cookies analitycznych Google Analytics do pomiaru ruchu/);
+  const box=await panel.boundingBox();expect(box.height).toBeLessThanOrEqual(max);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  const deny=panel.getByRole("button",{name:"Odrzuć cookies analityczne"}),allow=panel.getByRole("button",{name:"Akceptuj cookies analityczne"});
+  for(const button of [deny,allow]){const b=await button.boundingBox();expect(b.height).toBeGreaterThanOrEqual(44);expect(b.width).toBeGreaterThanOrEqual(44);expect(b.y+b.height).toBeLessThanOrEqual(height+1);}
+  await expect(deny).toHaveText("Odrzuć");await expect(allow).toHaveText("Akceptuj");
+  await info.attach("ultrakompaktowy-"+width,{body:await page.screenshot(),contentType:"image/png"});
+  const summary=panel.locator("summary");await summary.focus();await page.keyboard.press("Enter");
+  await expect(panel.locator("details")).toHaveAttribute("open","");
+  await expect(panel.locator("details p")).toContainText("Odmowa nie ogranicza dostępu do materiałów ani zakupu.");
+  await expect(panel.locator("details p")).toContainText("Ustawienia możesz zmienić w stopce strony.");
+  await summary.focus();await page.keyboard.press("Enter");
+  await expect(panel.locator("details")).not.toHaveAttribute("open","");
+  expect(urls).toEqual([]);expect(await entries(page)).toEqual([]);
+ }
+});

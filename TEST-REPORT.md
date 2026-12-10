@@ -50,3 +50,7 @@ Przebieg 48544684364 dla 62bc438: 39/45 Playwright, 6 nieudanych testów (dwa sc
 ## v1.3.1
 
 Wynik wersji bazowej be59ef6: 12/12 statycznych, 45/45 Playwright, npm audit 0. Zmieniono układ paska na osobną przestrzeń, zachowując istniejące testy. Dodano testy geometrii i klikalności przed wyborem, obu motywów, ustawień i przewijania. Weryfikacja nowego commitu przez CI; pakiet wyłącznie po pełnym sukcesie. Realny odbiór zdarzeń GA4 wymaga kontroli na produkcji. Nie scalono main.
+
+## v1.3.2
+
+Baza ab72c6a: 13/13 statycznych, 54/54 Playwright, npm audit 0. Zmieniono układ i skrócono etykiety, zachowano wszystkie scenariusze i prywatność. Dodatkowy test w każdym silniku weryfikuje wysokość, obszary dotykowe, dostępne nazwy, szczegóły i obsługę klawiaturą. Pakiet SEOhost tylko po pełnym sukcesie CI. Realny pomiar GA4 do sprawdzenia na produkcji.

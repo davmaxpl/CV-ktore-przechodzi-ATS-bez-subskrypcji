@@ -112,14 +112,14 @@
     </div>
   </footer>
 </div>
-<section class="analytics-consent" id="analyticsConsent" aria-labelledby="analyticsTitle" hidden>
+<section class="analytics-consent" id="analyticsConsent" aria-labelledby="analyticsTitle" aria-describedby="analyticsMessage" hidden>
   <div class="container analytics-layout">
     <div class="analytics-copy">
-      <h2 id="analyticsTitle">Pliki cookies i prywatność</h2>
-      <p>Za Twoją zgodą wykorzystujemy cookies analityczne Google Analytics do mierzenia odwiedzin, źródeł ruchu i kliknięć. Odmowa nie ogranicza dostępu do materiałów ani zakupu.</p>
+      <h2 class="sr-only" id="analyticsTitle">Pliki cookies i prywatność</h2>
+      <p id="analyticsMessage">Za Twoją zgodą używamy cookies analitycznych Google Analytics do pomiaru ruchu.</p>
+      <details class="analytics-details"><summary aria-label="Szczegóły dotyczące cookies">Szczegóły</summary><p>Cookies analityczne Google Analytics służą do mierzenia odwiedzin, źródeł ruchu i kliknięć. Odmowa nie ogranicza dostępu do materiałów ani zakupu. Administrator witryny: DAVMAX (kontakt@davmax.pl). Dane techniczne, identyfikatory cookies, przybliżona lokalizacja, źródła ruchu i aktywność na stronie mogą być przetwarzane przez Google Analytics (Google Ireland Limited), także poza EOG. Podstawa pomiaru to dobrowolna zgoda. Funkcje reklamowe są wyłączone w kodzie. Ustawienie zgody oraz własne cookies analityczne mają okres ważności do 180 dni. W sprawie praw dostępu, usunięcia, ograniczenia i wycofania zgody skontaktuj się z administratorem; masz też prawo skargi do Prezesa UODO. Więcej: <a href="https://policies.google.com/privacy?hl=pl" rel="noopener noreferrer">Prywatność Google</a>. Zakup obsługuje odrębna platforma Naffy. Ustawienia możesz zmienić w stopce strony.</p></details>
     </div>
-    <div class="analytics-actions"><button type="button" class="analytics-choice" data-analytics-choice="deny">Odrzuć cookies</button><button type="button" class="analytics-choice" data-analytics-choice="allow">Akceptuj cookies</button></div>
-    <details class="analytics-details"><summary>Szczegóły dotyczące cookies</summary><p>Administrator witryny: DAVMAX (kontakt@davmax.pl). Dane techniczne, identyfikatory cookies, przybliżona lokalizacja, źródła ruchu i aktywność na stronie mogą być przetwarzane przez Google Analytics (Google Ireland Limited), także poza EOG. Podstawa pomiaru to dobrowolna zgoda. Funkcje reklamowe są wyłączone w kodzie. Ustawienie zgody oraz własne cookies analityczne mają okres ważności do 180 dni. W sprawie praw dostępu, usunięcia, ograniczenia i wycofania zgody skontaktuj się z administratorem; masz też prawo skargi do Prezesa UODO. Więcej: <a href="https://policies.google.com/privacy?hl=pl" rel="noopener noreferrer">Prywatność Google</a>. Zakup obsługuje odrębna platforma Naffy. Ustawienia możesz zmienić w stopce strony.</p></details>
+    <div class="analytics-actions"><button type="button" class="analytics-choice" data-analytics-choice="deny" aria-label="Odrzuć cookies analityczne">Odrzuć</button><button type="button" class="analytics-choice" data-analytics-choice="allow" aria-label="Akceptuj cookies analityczne">Akceptuj</button></div>
     <p id="analyticsStatus" role="status" hidden></p>
   </div>
 </section>

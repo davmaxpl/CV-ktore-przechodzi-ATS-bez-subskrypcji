@@ -1,4 +1,4 @@
-/* v1.3.1: basic consent, analytics only; docked layout. */
+/* v1.3.2: basic consent, analytics only; docked layout. */
 (function(){
 "use strict";
 const production=location.protocol==="https:"&&location.hostname==="skutecznecv.davmax.pl";
@@ -67,7 +67,7 @@ function choose(choice){
 }
 settings.hidden=false;settings.addEventListener("click",show);
 panel.querySelectorAll("[data-analytics-choice]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.analyticsChoice)));
-if(!valid){if(preview){setPanel(true);status.hidden=false;status.textContent="Podgląd: pomiar jest wyłączony.";}return;}
+if(!valid){if(preview){document.querySelector("#analyticsMessage").textContent="Cookies analityczne Google Analytics do pomiaru ruchu. Podgląd bez pomiaru.";setPanel(true);}return;}
 const initial=read();if(initial==="allow")start();else{clearCookies();setPanel(initial!=="deny");}
 if(!panel.hidden&&location.hash){requestAnimationFrame(()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:"start",behavior:"instant"});}catch{}});}
 window.addEventListener("storage",e=>{if(e.key===key||e.key===null){if(loaded&&read()!=="allow"){disable();location.reload();}else if(read()==="allow"){dismiss();start();}else setPanel(read()!=="deny");}});

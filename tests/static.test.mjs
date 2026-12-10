@@ -111,11 +111,15 @@ test("Pasek cookies w osobnym wierszu po treści na każdej stronie",async()=>{
   assert.match(h,/<div id="siteContent" tabindex="-1">/);
   assert.match(h,/<\/footer>\s*<\/div>\s*<section class="analytics-consent" id="analyticsConsent"[^>]*hidden>/);
   assert.match(h,/Pliki cookies i prywatność/);
-  assert.match(h,/data-analytics-choice="deny">Odrzuć cookies/);
-  assert.match(h,/data-analytics-choice="allow">Akceptuj cookies/);
+  assert.match(h,/data-analytics-choice="deny" aria-label="Odrzuć cookies analityczne">Odrzuć</);
+  assert.match(h,/data-analytics-choice="allow" aria-label="Akceptuj cookies analityczne">Akceptuj</);
+  assert.match(h,/<h2 class="sr-only" id="analyticsTitle">Pliki cookies i prywatność/);
+  assert.match(h,/aria-describedby="analyticsMessage"/);
+  assert.match(h,/Za Twoją zgodą używamy cookies analitycznych Google Analytics do pomiaru ruchu/);
+  assert.match(h,/Odmowa nie ogranicza dostępu do materiałów ani zakupu/);
  }
  assert.match(css,/grid-template-rows:minmax\(0,1fr\) auto/);
  assert.match(css,/consent-docked #siteContent\{[^}]*overflow:auto/);
- const panel=css.slice(css.indexOf("/* v1.3.1:"));
+ const panel=css.slice(css.indexOf("/* v1.3.2:"));
  assert.doesNotMatch(panel,/position:\s*(fixed|absolute)/);
 });

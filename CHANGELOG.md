@@ -25,3 +25,7 @@ GA4 z dobrowolną zgodą, pomiar odsłon, artykułów, kliknięć PDF i zakupu, 
 ## v1.3.1 (kandydat)
 
 Kompaktowy, responsywny pasek „Pliki cookies i prywatność” na dole widoku, osobna przestrzeń przewijania treści bez nakładki. Równe przyciski, szczegóły i ponowny wybór w stopce. Zachowano klucz, okres i warunki zgody GA4 oraz CSP. Podgląd Netlify demonstruje pasek bez pomiaru. Nowe testy geometrii, zakupu, dostępności i trwałości wyboru. Nie scalono main.
+
+## v1.3.2 (kandydat)
+
+Ultrakompaktowy pasek cookies z krótkim komunikatem, szczegółami i równorzędnymi przyciskami Odrzuć/Akceptuj. Nagłówek dostępny dla technologii asystujących; zachowano pełną informację, brak nakładki, mechanizm zgody i CSP. Dodano testy wysokości i dostępności. Podgląd wyłącznie demonstracyjny, bez GA4. Pakiet po sukcesie CI, bez scalenia main.
