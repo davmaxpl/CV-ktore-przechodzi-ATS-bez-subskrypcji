@@ -1,4 +1,4 @@
-/* v1.3.2: basic consent, analytics only; docked layout. */
+/* v1.3.3: basic consent, analytics only; docked root scroll fix. */
 (function(){
 "use strict";
 const production=location.protocol==="https:"&&location.hostname==="skutecznecv.davmax.pl";
@@ -12,10 +12,12 @@ let returnFocus=null;
 function setPanel(open){
  const docked=document.body.classList.contains("consent-docked");
  const y=docked?content.scrollTop:window.scrollY;
+ if(open&&!docked){window.scrollTo({top:0,left:0,behavior:"instant"});}
  panel.hidden=!open;
+ document.documentElement.classList.toggle("consent-docked",open);
  document.body.classList.toggle("consent-docked",open);
- if(open&&!docked){content.scrollTop=y;}
- if(!open&&docked){window.scrollTo({top:y,behavior:"instant"});}
+ if(open&&!docked){window.scrollTo({top:0,left:0,behavior:"instant"});content.scrollTop=y;}
+ if(!open&&docked){window.scrollTo({top:y,left:0,behavior:"instant"});}
  if(!open){panel.querySelector("details").open=false;panel.scrollTop=0;}
 }
 function dismiss(){
@@ -52,7 +54,7 @@ function start(){
  emit("page_view");if(location.pathname.startsWith("/poradnik/"))emit("article_view",{article_path:location.pathname});
 }
 function disable(){active=false;if(valid)window["ga-disable-"+id]=true;clearCookies();}
-function show(){returnFocus=settings;setPanel(true);status.hidden=false;status.textContent=!valid?"Podgląd: pomiar jest wyłączony.":read()==="allow"?"Aktualnie: analityka dozwolona.":read()==="deny"?"Aktualnie: analityka odrzucona.":"Nie zapisano wyboru.";panel.querySelector("button").focus();}
+function show(){returnFocus=settings;setPanel(true);status.hidden=false;status.textContent=!valid?"Podgląd: pomiar jest wyłączony.":read()==="allow"?"Aktualnie: analityka dozwolona.":read()==="deny"?"Aktualnie: analityka odrzucona.":"Nie zapisano wyboru.";panel.querySelector("button").focus({preventScroll:true});}
 function choose(choice){
  if(!valid){dismiss();return;}
  if(choice==="deny"){

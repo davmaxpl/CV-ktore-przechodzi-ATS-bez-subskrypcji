@@ -121,3 +121,49 @@ test("ultrakompaktowy pasek: wysokość, dostępność i pełne informacje",asyn
   expect(urls).toEqual([]);expect(await entries(page)).toEqual([]);
  }
 });
+
+async function dockInViewport(page){
+ await expect.poll(()=>page.evaluate(()=>{
+  const p=document.querySelector("#analyticsConsent").getBoundingClientRect(),h=document.querySelector("#siteHeader").getBoundingClientRect(),c=document.querySelector("#siteContent").getBoundingClientRect();
+  return Math.abs(window.scrollY)<=1&&Math.abs(h.top)<=1&&p.top>=0&&Math.abs(p.bottom-innerHeight)<=1&&Math.abs(c.bottom-p.top)<=1;
+ })).toBeTruthy();
+ await expect(page.locator("#analyticsConsent")).toBeInViewport();
+ await expect(page.locator("#siteHeader")).toBeInViewport();
+}
+test("regresja: otwarcie ustawień po przewinięciu do stopki",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});await mock(page);
+ for(const [width,height] of [[1440,900],[390,844]]){
+  await page.setViewportSize({width,height});
+  for(const decision of ["deny","allow"]){
+   await page.goto("/");await page.evaluate(()=>localStorage.removeItem("skutecznecv.analytics.v1"));await page.reload();
+   await page.locator('[data-analytics-choice="'+decision+'"]').click();
+   await page.locator("[data-analytics-settings]").scrollIntoViewIfNeeded();
+   await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(500);
+   await page.locator("[data-analytics-settings]").click();
+   await dockInViewport(page);
+   await expect(page.locator('[data-analytics-choice="deny"]')).toBeFocused();
+   await page.locator('[data-analytics-choice="allow"]').click();
+   await expect(page.locator("#analyticsConsent")).toBeHidden();
+   await expect(page.locator("html")).not.toHaveClass(/consent-docked/);
+  }
+ }
+});
+test("regresja: kotwice nie przesuwają okna ani nagłówka przy otwartym pasku",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});const urls=await mock(page);
+ for(const [width,height] of [[1440,900],[390,844]]){
+  await page.setViewportSize({width,height});await page.goto("/");await dockInViewport(page);
+  for(const anchor of ["#problem","#faq","#poradnik"]){
+   if(width<721)await page.locator("#menuToggle").click();
+   await page.locator('#navLinks a[href="'+anchor+'"]').click();
+   await expect(page).toHaveURL(new RegExp(anchor+"$"));
+   await dockInViewport(page);
+   await expect(page.locator(anchor)).toBeInViewport();
+  }
+  await page.locator('.nav-actions a[href="#oferta"]').click();
+  await dockInViewport(page);
+  await expect(page.locator("#oferta")).toBeInViewport();
+  await page.goto("/#checklista");await dockInViewport(page);
+  await expect(page.locator("#checklista")).toBeInViewport();
+  expect(urls).toEqual([]);
+ }
+});

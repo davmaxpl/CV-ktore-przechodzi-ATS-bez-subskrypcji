@@ -120,6 +120,11 @@ test("Pasek cookies w osobnym wierszu po treści na każdej stronie",async()=>{
  }
  assert.match(css,/grid-template-rows:minmax\(0,1fr\) auto/);
  assert.match(css,/consent-docked #siteContent\{[^}]*overflow:auto/);
- const panel=css.slice(css.indexOf("/* v1.3.2:"));
+ const panel=css.slice(css.indexOf("/* v1.3.3:"));
  assert.doesNotMatch(panel,/position:\s*(fixed|absolute)/);
+});
+
+test("Blokada przewijania obejmuje html i body, a fokus nie przewija dokumentu",()=>{
+ assert.match(css,/html\.consent-docked\{[^}]*overflow:hidden/);
+ assert.match(css,/body\.consent-docked\{[^}]*overflow:hidden/);
 });
