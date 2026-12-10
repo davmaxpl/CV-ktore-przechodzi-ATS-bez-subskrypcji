@@ -35,3 +35,64 @@ test("wycofanie zgody blokuje ponowne ładowanie tagu",async({page})=>{
  expect(await page.evaluate(()=>document.cookie)).not.toContain("scv_ga=");expect(await page.evaluate(()=>document.cookie)).toContain("other_cookie=keep");
  expect(await entries(page)).toEqual([]);const count=urls.length;await page.reload();expect(urls.length).toBe(count);
 });
+
+test("pasek cookies nie przykrywa zakupu ani PDF, różne rozmiary",async({page},info)=>{
+ await page.emulateMedia({reducedMotion:"reduce",colorScheme:"light"});
+ const urls=await mock(page);
+ for(const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]){
+  await page.setViewportSize({width,height});await page.goto("/");
+  const panel=page.locator("#analyticsConsent"),content=page.locator("#siteContent");
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole("heading",{name:"Pliki cookies i prywatność"})).toBeVisible();
+  const p=await panel.boundingBox(),c=await content.boundingBox();
+  expect(p.y).toBeGreaterThanOrEqual(c.y+c.height-1);
+  expect(p.y+p.height).toBeLessThanOrEqual(height+1);
+  expect(p.height).toBeLessThanOrEqual(height*.45+1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  const deny=panel.locator('[data-analytics-choice="deny"]'),allow=panel.locator('[data-analytics-choice="allow"]');
+  expect(await deny.evaluate(e=>getComputedStyle(e).backgroundColor)).toBe(await allow.evaluate(e=>getComputedStyle(e).backgroundColor));
+  expect(await deny.evaluate(e=>getComputedStyle(e).fontWeight)).toBe(await allow.evaluate(e=>getComputedStyle(e).fontWeight));
+  for(const link of await page.locator("[data-buy-btn],[data-checklist-download]").all()){
+   await link.evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}));
+   await link.click({trial:true});
+   const box=await link.boundingBox();
+   expect(box.y+box.height).toBeLessThanOrEqual(p.y+1);
+  }
+  expect(urls).toEqual([]);expect(await entries(page)).toEqual([]);
+  await info.attach("pasek-"+width,{body:await page.screenshot(),contentType:"image/png"});
+ }
+});
+test("pasek w obu motywach, rozwinięcie szczegółów i ustawienia",async({page},info)=>{
+ await page.emulateMedia({reducedMotion:"reduce",colorScheme:"light"});
+ await page.setViewportSize({width:390,height:844});await page.goto("/");
+ const panel=page.locator("#analyticsConsent"),details=panel.locator("details");
+ for(const theme of ["light","dark"]){
+  await page.locator('[data-theme-choice="'+theme+'"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
+  await details.locator("summary").click();await expect(details).toHaveAttribute("open","");
+  const p=await panel.boundingBox(),c=await page.locator("#siteContent").boundingBox();
+  expect(c.y+c.height).toBeLessThanOrEqual(p.y+1);
+  await info.attach("szczegoly-"+theme,{body:await page.screenshot(),contentType:"image/png"});
+  await details.locator("summary").click();await expect(details).not.toHaveAttribute("open","");
+ }
+ await panel.locator('[data-analytics-choice="deny"]').click();
+ await expect(panel).toBeHidden();await expect(page.locator("body")).not.toHaveClass(/consent-docked/);
+ await page.locator("[data-analytics-settings]").click();
+ await expect(panel).toBeVisible();await expect(panel.locator('[data-analytics-choice="deny"]')).toBeFocused();
+ await panel.locator('[data-analytics-choice="deny"]').click();
+ await expect(page.locator("[data-analytics-settings]")).toBeFocused();
+ await expect(panel).toBeHidden();
+ await page.goto("/poradnik/dopasowanie-cv/");
+ await expect(panel).toBeHidden();await expect(page.locator("body")).not.toHaveClass(/consent-docked/);
+});
+test("pomiar scroll 90 po zamknięciu paska i bez dublowania",async({page})=>{
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await mock(page);await page.goto("/");
+ await page.locator('[data-analytics-choice="allow"]').click();
+ await expect(page.locator("#analyticsConsent")).toBeHidden();
+ await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"}));
+ await expect.poll(async()=> (await entries(page)).filter(e=>e[0]==="event"&&e[1]==="scroll_90").length).toBe(1);
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+ await page.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"}));
+ expect((await entries(page)).filter(e=>e[0]==="event"&&e[1]==="scroll_90")).toHaveLength(1);
+});

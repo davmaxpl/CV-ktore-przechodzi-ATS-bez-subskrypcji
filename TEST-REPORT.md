@@ -46,3 +46,7 @@ Dodano test statyczny oraz trzy scenariusze Playwright w trzech silnikach. Atrap
 ### Korekta testów FAQ (v1.3)
 
 Przebieg 48544684364 dla 62bc438: 39/45 Playwright, 6 nieudanych testów (dwa scenariusze FAQ w Chromium, Firefox, WebKit), wszystkie 9 scenariuszy analityki zaliczone, npm test i build zaliczone, npm audit 0 podatności. Netlify success. Przyczyna: ogólne selektory summary/details wybierały nowy panel prywatności zamiast FAQ. Testy ograniczono do #faq details.faq-item, zachowano wszystkie asercje i liczbę testów; dodano kontrolę 7 pytań, niezależności panelu prywatności i jego ukrycia bez JS. Kod produkcyjny, CSP, zgody, analityka i konfiguracja pakietu niezmienione. Nowy przebieg CI wymagany; pakiet SEOhost powstaje wyłącznie po pełnym sukcesie. Nie scalono main.
+
+## v1.3.1
+
+Wynik wersji bazowej be59ef6: 12/12 statycznych, 45/45 Playwright, npm audit 0. Zmieniono układ paska na osobną przestrzeń, zachowując istniejące testy. Dodano testy geometrii i klikalności przed wyborem, obu motywów, ustawień i przewijania. Weryfikacja nowego commitu przez CI; pakiet wyłącznie po pełnym sukcesie. Realny odbiór zdarzeń GA4 wymaga kontroli na produkcji. Nie scalono main.

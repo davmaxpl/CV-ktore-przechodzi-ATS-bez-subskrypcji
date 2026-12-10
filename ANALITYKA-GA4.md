@@ -1,4 +1,4 @@
-# Skuteczne CV v1.3.0: GA4
+# Skuteczne CV v1.3.1: GA4
 
 Identyfikator G-97DPZ2VWJG. Pomiar tylko na produkcyjnym HTTPS po zgodzie. Podglądy Netlify nie mierzą, localhost używa fikcyjnego ID. Wycofanie zgody w stopce.
 
@@ -17,3 +17,5 @@ https://skutecznecv.davmax.pl/?utm_source=facebook&utm_medium=organic_social&utm
 https://skutecznecv.davmax.pl/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=checklista_ats#checklista
 
 Dokumentacja: https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=pl oraz https://developers.google.com/analytics/devguides/collection/ga4/reference/config?hl=pl .
+
+Pasek v1.3.1 znajduje się w osobnym wierszu widoku, nie nad treścią. Podgląd Netlify pokazuje pasek bez uruchamiania GA4; ustawienia zgody z v1.3.0 zachowują ważność.

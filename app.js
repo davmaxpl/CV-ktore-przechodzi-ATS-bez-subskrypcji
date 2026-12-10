@@ -52,9 +52,11 @@
   }
   function initNavigation() {
     const header = one("#siteHeader"), toggle = one("#menuToggle"), nav = one("#navLinks");
-    const scroll = () => header?.classList.toggle("scrolled", window.scrollY > 12);
+    const content = one("#siteContent");
+    const scroll = () => header?.classList.toggle("scrolled", (document.body.classList.contains("consent-docked") ? content?.scrollTop || 0 : window.scrollY) > 12);
     scroll();
     window.addEventListener("scroll", scroll, {passive: true});
+    content?.addEventListener("scroll", scroll, {passive: true});
     if (!toggle || !nav) return;
     function setOpen(open) {
       nav.classList.toggle("open", open);

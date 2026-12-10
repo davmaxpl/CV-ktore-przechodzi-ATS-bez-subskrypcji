@@ -1,11 +1,29 @@
-/* v1.3: basic consent, analytics only. */
+/* v1.3.1: basic consent, analytics only; docked layout. */
 (function(){
 "use strict";
 const production=location.protocol==="https:"&&location.hostname==="skutecznecv.davmax.pl";
 const local=location.hostname==="127.0.0.1"||location.hostname==="localhost";
 const id=production?window.EBOOK_CONFIG?.analyticsMeasurementId:(local?"G-TEST000000":null);
 const panel=document.querySelector("#analyticsConsent"),settings=document.querySelector("[data-analytics-settings]"),status=document.querySelector("#analyticsStatus");
-if(!panel||!settings||!status)return;
+const content=document.querySelector("#siteContent");
+const preview=/^deploy-preview-\d+--skutecznecv\.netlify\.app$/.test(location.hostname);
+if(!panel||!settings||!status||!content)return;
+let returnFocus=null;
+function setPanel(open){
+ const docked=document.body.classList.contains("consent-docked");
+ const y=docked?content.scrollTop:window.scrollY;
+ panel.hidden=!open;
+ document.body.classList.toggle("consent-docked",open);
+ if(open&&!docked){content.scrollTop=y;}
+ if(!open&&docked){window.scrollTo({top:y,behavior:"instant"});}
+ if(!open){panel.querySelector("details").open=false;panel.scrollTop=0;}
+}
+function dismiss(){
+ const focused=panel.contains(document.activeElement);
+ setPanel(false);status.hidden=true;
+ if(focused)(returnFocus||content).focus({preventScroll:true});
+ returnFocus=null;
+}
 const key="skutecznecv.analytics.v1",ttl=180*86400000;
 let active=false,loaded=false,scrolled=false;
 const valid=/^G-[A-Z0-9]+$/.test(id||"");
@@ -34,9 +52,9 @@ function start(){
  emit("page_view");if(location.pathname.startsWith("/poradnik/"))emit("article_view",{article_path:location.pathname});
 }
 function disable(){active=false;if(valid)window["ga-disable-"+id]=true;clearCookies();}
-function show(){panel.hidden=false;status.hidden=false;status.textContent=!valid?"Podgląd: pomiar jest wyłączony.":read()==="allow"?"Aktualnie: analityka dozwolona.":read()==="deny"?"Aktualnie: analityka odrzucona.":"Nie zapisano wyboru.";panel.scrollIntoView({block:"start"});panel.querySelector("button").focus({preventScroll:true});}
+function show(){returnFocus=settings;setPanel(true);status.hidden=false;status.textContent=!valid?"Podgląd: pomiar jest wyłączony.":read()==="allow"?"Aktualnie: analityka dozwolona.":read()==="deny"?"Aktualnie: analityka odrzucona.":"Nie zapisano wyboru.";panel.querySelector("button").focus();}
 function choose(choice){
- if(!valid){panel.hidden=true;settings.focus();return;}
+ if(!valid){dismiss();return;}
  if(choice==="deny"){
    disable();
    if(!save("deny")){try{localStorage.removeItem(key);}catch{}status.hidden=false;status.textContent="Pomiar wyłączono w tej karcie. Nie udało się zapisać ustawienia; sprawdź ustawienia przeglądarki.";return;}
@@ -45,14 +63,17 @@ function choose(choice){
    if(!save("allow")){disable();status.hidden=false;status.textContent="Nie można zapisać zgody. Pomiar pozostaje wyłączony.";return;}
    start();
  }
- panel.hidden=true;status.hidden=true;if(panel.contains(document.activeElement))settings.focus({preventScroll:true});
+ dismiss();
 }
 settings.hidden=false;settings.addEventListener("click",show);
 panel.querySelectorAll("[data-analytics-choice]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.analyticsChoice)));
-if(!valid)return;
-const initial=read();if(initial==="allow")start();else{clearCookies();panel.hidden=initial==="deny";}
-window.addEventListener("storage",e=>{if(e.key===key||e.key===null){if(loaded&&read()!=="allow"){disable();location.reload();}else if(read()==="allow"){panel.hidden=true;start();}else panel.hidden=read()==="deny";}});
+if(!valid){if(preview){setPanel(true);status.hidden=false;status.textContent="Podgląd: pomiar jest wyłączony.";}return;}
+const initial=read();if(initial==="allow")start();else{clearCookies();setPanel(initial!=="deny");}
+if(!panel.hidden&&location.hash){requestAnimationFrame(()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:"start",behavior:"instant"});}catch{}});}
+window.addEventListener("storage",e=>{if(e.key===key||e.key===null){if(loaded&&read()!=="allow"){disable();location.reload();}else if(read()==="allow"){dismiss();start();}else setPanel(read()!=="deny");}});
 document.addEventListener("visibilitychange",()=>{if(loaded&&read()!=="allow"){disable();location.reload();}});
 document.addEventListener("click",e=>{const a=e.target.closest?.("a");if(!a)return;if(a.hasAttribute("data-checklist-download"))emit("checklist_download",{file_name:"checklista-ats.pdf"});if(a.hasAttribute("data-buy-btn"))emit("buy_click",{payment_provider:"naffy"});},{capture:true});
-window.addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight;if(active&&!scrolled&&read()==="allow"&&h>innerHeight&&(scrollY+innerHeight)/h>=.9){scrolled=true;emit("scroll_90");}},{passive:true});
+function scrollProgress(){const docked=document.body.classList.contains("consent-docked");const h=docked?content.scrollHeight:document.documentElement.scrollHeight;const height=docked?content.clientHeight:innerHeight;const y=docked?content.scrollTop:scrollY;if(active&&!scrolled&&read()==="allow"&&h>height&&(y+height)/h>=.9){scrolled=true;emit("scroll_90");}}
+window.addEventListener("scroll",scrollProgress,{passive:true});
+content.addEventListener("scroll",scrollProgress,{passive:true});
 })();

@@ -21,3 +21,7 @@ Polskojęzyczne źródła w obu artykułach i darmowym PDF, zasady redakcyjne or
 ## v1.3.0 (kandydat)
 
 GA4 z dobrowolną zgodą, pomiar odsłon, artykułów, kliknięć PDF i zakupu, scroll 90%, UTM. Funkcje reklamowe wyłączone w kodzie. Podglądy bez pomiaru. Testy i instrukcja konfiguracji. Nie scalono main.
+
+## v1.3.1 (kandydat)
+
+Kompaktowy, responsywny pasek „Pliki cookies i prywatność” na dole widoku, osobna przestrzeń przewijania treści bez nakładki. Równe przyciski, szczegóły i ponowny wybór w stopce. Zachowano klucz, okres i warunki zgody GA4 oraz CSP. Podgląd Netlify demonstruje pasek bez pomiaru. Nowe testy geometrii, zakupu, dostępności i trwałości wyboru. Nie scalono main.
