@@ -4,7 +4,7 @@ import sharp from "sharp";
 const out = "dist";
 await rm(out,{recursive:true,force:true});
 await mkdir(out+"/assets/img",{recursive:true});
-for (const name of ["styles.css","app.js","theme.js","config.js","_headers"]) await copyFile(name,out+"/"+name);
+for (const name of ["styles.css","app.js","theme.js","config.js","analytics.js","_headers"]) await copyFile(name,out+"/"+name);
 let html=await readFile("index.html","utf8");
 let total=0;
 const report=[];

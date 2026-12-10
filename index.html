@@ -55,6 +55,18 @@
     </div>
   </header>
 
+<section class="analytics-consent" id="analyticsConsent" aria-labelledby="analyticsTitle" hidden>
+  <div class="container analytics-layout">
+    <div><h2 id="analyticsTitle">Twoja prywatność</h2>
+      <p>Za Twoją zgodą Google Analytics mierzy odwiedziny, źródła ruchu oraz kliknięcia. Odmowa nie ogranicza dostępu do strony, darmowej checklisty ani zakupu. Ustawienia możesz zmienić w stopce.</p>
+      <details><summary>Więcej o analityce i cookies</summary><p>Administrator witryny: DAVMAX (kontakt@davmax.pl). Dane techniczne, identyfikatory cookies, przybliżona lokalizacja, źródła ruchu i aktywność na stronie mogą być przetwarzane przez Google Analytics (Google Ireland Limited), także poza EOG. Podstawa pomiaru to dobrowolna zgoda. Funkcje reklamowe są wyłączone w kodzie. Ustawienie zgody oraz własne cookies analityczne mają okres ważności do 180 dni. W sprawie praw dostępu, usunięcia, ograniczenia i wycofania zgody skontaktuj się z administratorem; masz też prawo skargi do Prezesa UODO. Więcej: <a href="https://policies.google.com/privacy?hl=pl" rel="noopener noreferrer">Prywatność Google</a>. Zakup obsługuje odrębna platforma Naffy.</p></details>
+      <p id="analyticsStatus" role="status" hidden></p>
+    </div>
+    <div class="analytics-actions"><button type="button" class="analytics-choice" data-analytics-choice="deny">Odrzuć analitykę</button><button type="button" class="analytics-choice" data-analytics-choice="allow">Zezwól na analitykę</button></div>
+  </div>
+</section>
+
+
   <main id="top" tabindex="-1">
 
     <!-- ==================== 1. SEKCJA GŁÓWNA (HERO) ==================== -->
@@ -679,6 +691,7 @@
 
         <div class="footer-col">
           <h4>Informacje prawne</h4>
+<button type="button" class="analytics-settings" data-analytics-settings hidden>Ustawienia prywatności i cookies</button>
           <ul>
             <li><a href="https://www.naffy.io/davmaxdesign/terms" target="_blank" rel="noopener noreferrer" data-link-terms>Regulamin sprzedawcy</a></li>
             <li><a href="https://www.naffy.io/davmaxdesign/privacy" target="_blank" rel="noopener noreferrer" data-link-privacy>Polityka prywatności i RODO</a></li>
@@ -718,5 +731,6 @@
 
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>

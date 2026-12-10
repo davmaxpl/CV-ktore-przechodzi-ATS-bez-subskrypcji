@@ -38,3 +38,7 @@ Bazą jest bd8fdf0: 8/8 testów statycznych, 27/27 Playwright, 0 podatności npm
 ## Lokalizacja źródeł na Polskę
 
 Przebieg 46877522101 dla 11a5238 zakończył się sukcesem, łącznie z audytem i pakietem SEOhost. Zmieniono źródła w obu artykułach i PDF na polskojęzyczne, zapisano zasady redakcyjne i dodano test zakresu źródeł oraz zgodności PDF z generatorem. Nowe CI oczekuje na wynik. Nie zmieniono stylów ani procesu płatności.
+
+## v1.3.0
+
+Dodano test statyczny oraz trzy scenariusze Playwright w trzech silnikach. Atrapą sprawdzamy zgodę, zdarzenia i wycofanie. Wymagana weryfikacja rzeczywista po publikacji oraz kontrola prywatności i ustawień GA4. Brak integracji purchase z Naffy.

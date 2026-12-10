@@ -1,4 +1,4 @@
-name: Kontrola wersji 1.2
+name: Kontrola wersji 1.3
 on:
   pull_request:
     branches: [main]
@@ -46,11 +46,11 @@ jobs:
           rm seohost-site/_headers
           cp deployment/seohost.htaccess seohost-site/.htaccess
           cd seohost-site
-          zip -r ../SkuteczneCV_v1.2_SEOhost.zip .
+          zip -r ../SkuteczneCV_v1.3_SEOhost.zip .
       - name: Udostępnij pakiet SEOhost
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: SkuteczneCV_v1.2_SEOhost
-          path: SkuteczneCV_v1.2_SEOhost.zip
+          name: SkuteczneCV_v1.3_SEOhost
+          path: SkuteczneCV_v1.3_SEOhost.zip
           if-no-files-found: error

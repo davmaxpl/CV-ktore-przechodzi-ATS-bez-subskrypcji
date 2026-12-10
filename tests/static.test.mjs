@@ -88,3 +88,19 @@ test("Źródła redakcyjne są polskojęzyczne i wyłącznie w sekcji źródeł"
   const {execFileSync}=await import("node:child_process");
   execFileSync(process.execPath,["scripts/generate-checklist.mjs","--check"]);
 });
+
+test("Analityka: osobny skrypt, dobrowolna zgoda i CSP",async()=>{
+ const code=await readFile("analytics.js","utf8");
+ new vm.Script(code);
+ assert.match(code,/read\(\)!=="allow"/);
+ assert.match(code,/ad_storage:"denied"/);
+ assert.match(code,/allow_google_signals:false/);
+ assert.equal(cfg.analyticsMeasurementId,"G-97DPZ2VWJG");
+ for(const path of ["index.html","poradnik/cv-przyjazne-ats/index.html","poradnik/dopasowanie-cv/index.html"]){
+  const h=await readFile(path,"utf8");
+  assert.ok(h.includes('data-analytics-choice="allow"')&&h.includes('data-analytics-choice="deny"')&&h.includes('src="/analytics.js" defer'));
+  assert.doesNotMatch(h,/googletagmanager\.com\/gtag\/js/);
+ }
+ assert.match(headers,/script-src 'self' https:\/\/www\.googletagmanager\.com;/);
+ assert.doesNotMatch(headers,/unsafe-inline|unsafe-eval|doubleclick/);
+});

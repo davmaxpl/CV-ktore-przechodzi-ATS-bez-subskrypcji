@@ -1737,3 +1737,20 @@ html:not(.menu-ready) { scroll-behavior: auto; }
 #checklista, #poradnik { scroll-margin-top: 95px; }
 @media (min-width:721px) { .nav-links { gap: 14px; } }
 @media (max-width:720px) { .marketing-panel, .marketing-guides { grid-template-columns: 1fr; gap: 16px; } .marketing-panel, .marketing-guide, .article-cta { padding: 20px; } .marketing-panel .btn, .article-cta .btn { max-width: 100%; text-align: center; } }
+
+/* v1.3: consent panel */
+.analytics-consent[hidden],.analytics-settings[hidden],#analyticsStatus[hidden]{display:none!important}
+.analytics-consent{background:var(--bg-surface);border-bottom:1px solid var(--border);padding:18px 0;scroll-margin-top:100px}
+.analytics-layout{display:flex;align-items:center;gap:20px;justify-content:space-between}
+.analytics-layout>div:first-child{flex:1;min-width:0}
+.analytics-consent h2{font-size:1.15rem;color:var(--ink-900);margin:0 0 6px}
+.analytics-consent p{font-size:.88rem;color:var(--ink-700);margin:6px 0;overflow-wrap:anywhere}
+.analytics-consent details{font-size:.88rem;color:var(--ink-900)}
+.analytics-consent summary{cursor:pointer;font-weight:700}
+.analytics-consent a{color:var(--eyebrow-text)}
+.analytics-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.analytics-choice{font:inherit;font-size:.9rem;font-weight:700;padding:10px 14px;border:2px solid #0b5368;border-radius:8px;color:#fff;background:#0b5368;cursor:pointer}
+.analytics-choice:hover{background:#084457;border-color:#084457}
+.analytics-choice:focus-visible,.analytics-settings:focus-visible{outline:3px solid #22a8d8;outline-offset:3px}
+.analytics-settings{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0 0 12px;text-decoration:underline;text-align:left;cursor:pointer}
+@media(max-width:720px){.analytics-layout{flex-direction:column;align-items:stretch;gap:12px}.analytics-actions>button{flex:1 1 135px}}

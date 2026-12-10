@@ -17,3 +17,7 @@ Darmowa dwustronicowa checklista ATS, dwa osobne artykuły poradnikowe, canonica
 ## Korekta redakcyjna v1.2
 
 Polskojęzyczne źródła w obu artykułach i darmowym PDF, zasady redakcyjne oraz automatyczna kontrola odnośników i zgodności PDF z generatorem.
+
+## v1.3.0 (kandydat)
+
+GA4 z dobrowolną zgodą, pomiar odsłon, artykułów, kliknięć PDF i zakupu, scroll 90%, UTM. Funkcje reklamowe wyłączone w kodzie. Podglądy bez pomiaru. Testy i instrukcja konfiguracji. Nie scalono main.
