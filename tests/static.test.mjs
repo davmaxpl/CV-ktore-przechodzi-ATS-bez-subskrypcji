@@ -161,3 +161,16 @@ test("Przykłady, zawartość i autor są dostępne w HTML bez skryptów",()=>{
   assert.match(html,/Działalność nierejestrowana/);
   assert.doesNotMatch(html,/gwarancji etatu|test 7 sekund|80 pozostałych/);
 });
+
+test("Publiczne źródła mają inicjały i nie zawierają portretu",async()=>{
+  assert.match(html,/<span class="portrait initials" aria-hidden="true">DŚ<\/span>/);
+  assert.doesNotMatch(html,/assets\/img\/autor\./);
+  assert.ok(!(await readdir("assets/img")).some(name=>name.startsWith("autor.")));
+});
+
+test("Galeria rozróżnia oryginalną stronę i przykłady treści",()=>{
+  const gallery=html.match(/<dl class="templates">([\s\S]+?)<\/dl>/)[1];
+  assert.equal(gallery.match(/class="sheet-preview"/g).length,1);
+  assert.equal(gallery.match(/Przykład treści · dane ilustracyjne/g).length,4);
+  assert.match(gallery,/href="assets\/img\/demo-szablon.jpg"/);
+});

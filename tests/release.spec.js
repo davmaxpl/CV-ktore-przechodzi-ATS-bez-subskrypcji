@@ -71,3 +71,63 @@ test("puste dane są ukryte, a po wpisaniu publicznych danych działa link telef
     await expect(page.locator("#prywatnosc")).toContainText("Google Analytics 4");
   }
 });
+
+test("okładka i wzór CV zmieniają kolejność, a każdy otwiera własny podgląd", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  for (const width of [320,1280]) {
+    await page.setViewportSize({width,height:800});
+    await page.goto("/");
+    for (const [front,link] of [["cv",".cv-sheet"],["cover",".cover"]]) {
+      const button = page.locator('[data-front="'+front+'"]');
+      await button.click();
+      await expect(button).toHaveAttribute("aria-pressed","true");
+      await expect(page.locator('.book-switch [aria-pressed="true"]')).toHaveCount(1);
+      const documentLink = page.locator(".book-stack "+link);
+      await documentLink.click();
+      await expect(page.locator("#lightboxImg")).toHaveAttribute("src",await documentLink.getAttribute("href"));
+      await page.keyboard.press("Escape");
+      await expect(documentLink).toBeFocused();
+    }
+  }
+  await page.locator(".nav-sample").click();
+  await expect(page.locator("#lightboxImg")).toHaveAttribute("src", /demo-szablon/);
+});
+
+test("galeria szablonów działa po kliknięciu i z klawiatury", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  for (const width of [320,390,768,1280]) {
+    await page.setViewportSize({width,height:760});
+    await page.goto("/");
+    const buttons = page.locator(".templates button");
+    await expect(buttons).toHaveCount(5);
+    await page.locator(".sheet-preview").click();
+    await expect(page.locator("#lightboxImg")).toHaveAttribute("src",/demo-szablon/);
+    await page.keyboard.press("Escape");
+    for (let i=1;i<5;i++) {
+      const button = buttons.nth(i);
+      await button.click();
+      await expect(button).toBeInViewport();
+      await expect(button).toHaveAttribute("aria-expanded","true");
+      const panel = page.locator(".templates dd:visible");
+      await expect(panel).toHaveCount(1);
+      await expect(panel).toHaveAttribute("id",await button.getAttribute("aria-controls"));
+      await expect(panel).toContainText("Przykład treści");
+      await expect(panel).toBeInViewport();
+      expect(await page.locator("#siteContent").evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
+    }
+    await buttons.last().press("ArrowDown");
+    await expect(buttons.first()).toBeFocused();
+    await expect(page.locator(".sheet-preview")).toBeVisible();
+  }
+});
+
+test("bez JavaScript pozostają widoczne opisy i odnośniki do dokumentów", async ({browser}) => {
+  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:640}});
+  await page.goto("http://127.0.0.1:4173/");
+  await expect(page.locator(".book-switch")).toBeHidden();
+  await expect(page.locator(".book-stack a")).toHaveCount(2);
+  await expect(page.locator(".templates dd:visible")).toHaveCount(5);
+  await expect(page.locator(".sheet-preview")).toHaveAttribute("href", /demo-szablon/);
+  await expect(page.locator(".example:visible")).toHaveCount(3);
+  await page.close();
+});

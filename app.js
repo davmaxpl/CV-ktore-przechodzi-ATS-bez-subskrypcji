@@ -99,6 +99,52 @@
     show(0);
     controls.hidden = false;
   }
+  function initBook() {
+    const visual = one(".book-visual"), controls = one(".book-switch");
+    if (!visual || !controls) return;
+    const buttons = all("button", controls);
+    buttons.forEach(button => button.addEventListener("click", () => {
+      visual.classList.toggle("show-cv", button.dataset.front === "cv");
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    }));
+    controls.hidden = false;
+  }
+  function initTemplates() {
+    const list = one(".templates");
+    if (!list) return;
+    const panels = all("dd", list);
+    const buttons = all("dt", list).map((term, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = term.textContent;
+      button.setAttribute("aria-controls", panels[index].id);
+      button.addEventListener("click", () => {
+        const mobile = window.matchMedia("(max-width: 720px)").matches;
+        const collapse = mobile && !panels[index].hidden;
+        select(collapse ? -1 : index);
+        if (mobile && !collapse) button.scrollIntoView({block: "start", behavior: "instant"});
+      });
+      button.addEventListener("keydown", event => {
+        const offsets = {ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1};
+        if (!(event.key in offsets)) return;
+        event.preventDefault();
+        const next = (index + offsets[event.key] + buttons.length) % buttons.length;
+        select(next);
+        buttons[next].focus();
+        buttons[next].scrollIntoView({block:"nearest", behavior:"instant"});
+      });
+      term.replaceChildren(button);
+      return button;
+    });
+    function select(index) {
+      buttons.forEach((button, i) => {
+        button.setAttribute("aria-expanded", String(i === index));
+        panels[i].hidden = i !== index;
+      });
+    }
+    select(0);
+    list.classList.add("interactive");
+  }
   function initPreview() {
     const modal = one("#lightboxModal"), image = one("#lightboxImg"), title = one("#lightboxTitle");
     if (!modal || !image || typeof modal.showModal !== "function") return;
@@ -112,14 +158,14 @@
       viewport.scrollTo(0, 0);
     }
     zoom.addEventListener("click", () => scale(!viewport.classList.contains("zoomed")));
-    all("[data-preview-src]").forEach(link => {
+    all("[data-preview-src], [data-product-preview]").forEach(link => {
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        const path = link.getAttribute("data-preview-src");
+        const path = link.getAttribute("data-preview-src") || link.getAttribute("href");
         if (!path) return;
         image.src = path;
         openPage.href = path;
-        image.alt = one("img", link)?.alt || "Podgląd strony";
+        image.alt = one("img", link)?.alt || link.dataset.previewTitle || "Podgląd strony";
         if (title) title.textContent = link.getAttribute("data-preview-title") || "Podgląd strony";
         previousFocus = link;
         try {
@@ -199,5 +245,5 @@
     apply(pref);
     root.classList.add("theme-ready");
   }
-  [initConfig, initNavigation, initExamples, initPreview, initFaq, initTheme, initReveal].forEach(safely);
+  [initConfig, initNavigation, initExamples, initBook, initTemplates, initPreview, initFaq, initTheme, initReveal].forEach(safely);
 })();

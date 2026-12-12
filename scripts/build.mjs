@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import sharp from "sharp";
 import {execFileSync} from "node:child_process";
 execFileSync(process.execPath,["scripts/generate-checklist.mjs"],{stdio:"inherit"});
+const withPortrait = process.argv.includes("--portrait");
+if (withPortrait && process.env.CI) throw new Error("Zdjęcie jest przeznaczone tylko do lokalnej paczki.");
 const out = "dist";
 await rm(out,{recursive:true,force:true});
 await mkdir(out+"/assets/img",{recursive:true});
@@ -21,14 +23,23 @@ await sharp("assets/img/cover-real.jpg").resize(1200,630,{fit:"contain",backgrou
 let html=await readFile("index.html","utf8");
 let total=0;
 const report=[];
-for (const name of (await readdir("assets/img")).sort()) {
+// Tylko jawnie wybrany wariant lokalny odczytuje portret spoza repozytorium.
+const images = (await readdir("assets/img")).filter(name => !name.startsWith("autor."));
+if (withPortrait) {
+  const initials = '<span class="portrait initials" aria-hidden="true">DŚ</span>';
+  if (!html.includes(initials)) throw new Error("Nie znaleziono miejsca na zdjęcie autora.");
+  html = html.replace(initials, '<img class="portrait" src="assets/img/autor.jpg" alt="Dawid Ślusarczyk" loading="lazy" decoding="async">');
+  images.push("autor.jpg");
+}
+for (const name of images.sort()) {
   if (!name.endsWith(".jpg") || !html.includes("assets/img/"+name)) continue;
   const path="assets/img/"+name;
-  const input=await readFile(path);
+  const portrait = name === "autor.jpg";
+  const input=await readFile(portrait ? "../Materialy-lokalne/autor.jpg" : path);
   const meta=await sharp(input).metadata();
   if (!meta.width || !meta.height) throw new Error("Missing image dimensions: "+name);
   const webp=await sharp(input).webp({quality:name.startsWith("demo-")?92:86, effort:6}).toBuffer();
-  const useWebp=webp.length<input.length;
+  const useWebp=portrait || webp.length<input.length;
   const data=useWebp?webp:input;
   const hash=createHash("sha256").update(data).digest("hex").slice(0,12);
   const target="assets/img/"+name.replace(/\.jpg$/,"")+"."+hash+(useWebp?".webp":".jpg");
@@ -37,6 +48,9 @@ for (const name of (await readdir("assets/img")).sort()) {
   html=html.replace(/<img\b[^>]*>/g,tag=>tag.includes('src="'+target+'"')?tag.replace(/>$/, ' width="'+meta.width+'" height="'+meta.height+'">'):tag);
   total+=data.length;
   report.push({name,sourceBytes:input.length,outputBytes:data.length,width:meta.width,height:meta.height});
+}
+if (!withPortrait && (html.includes("assets/img/autor.") || (await readdir(out+"/assets/img")).some(name=>name.startsWith("autor.")))) {
+  throw new Error("Wariant publiczny nie może zawierać zdjęcia autora.");
 }
 await writeFile(out+"/index.html",html);
 console.log(JSON.stringify({totalImageBytes:total,images:report},null,2));

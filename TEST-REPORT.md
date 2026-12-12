@@ -84,3 +84,9 @@ npm audit --audit-level=high
 ```
 
 Oczekiwany zakres obejmuje 17 kontroli statycznych, wyrenderowanie obu stron PDF i 36 glifów oraz 27 scenariuszy w trzech silnikach. Raport z GitHub Actions dla danego commitu rozstrzyga o wyniku CI. Kliknięcie zakupu nie jest potwierdzeniem płatności. Nie ma transakcji ani danych klientów w testach.
+
+# Weryfikacja 1.4.0
+
+Zakres obejmuje 19 kontroli statycznych, dwie strony PDF i 36 glifów oraz 30 scenariuszy w każdym z trzech silników. Dodatkowe przypadki obejmują zmianę kolejności dokumentów, otwieranie właściwego obrazu, galerię z klawiaturą i działanie bez JavaScript.
+
+GitHub Actions sprawdza standardową kompilację z inicjałami. Wynik dla danego commitu znajduje się w raporcie CI. W celu sprawdzenia lokalnej paczki po testach statycznych i PDF wykonaj `npm run build:local` i uruchom testy przeglądarkowe. Porównaj pliki z publicznym wynikiem budowania, sprawdź odnośnik do obrazu i brak metadanych w WebP. Nie udostępniaj raportów z portretem w repozytorium.

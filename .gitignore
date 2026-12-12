@@ -4,3 +4,7 @@ playwright-report/
 test-results/
 assets/downloads/checklista-ats.pdf
 pdf-report/
+# Kopie lokalnego portretu i prywatne paczki
+assets/img/autor.*
+Materialy-lokalne/
+SkuteczneCV_v*_SEOhost.zip

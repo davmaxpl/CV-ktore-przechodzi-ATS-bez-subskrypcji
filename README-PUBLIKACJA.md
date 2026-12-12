@@ -1,4 +1,4 @@
-> Dla wersji 1.3.4 na SEOhost użyj [instrukcji instalacji](deployment/SEOhost.md) oraz [listy kontrolnej](RELEASE-1.3.4-COMPLETE.md). Wersja ta obsługuje koszyk Naffy. Poniższe notatki historyczne dotyczą wcześniejszych wdrożeń.
+> Dla wersji 1.4.0 na SEOhost użyj [instrukcji instalacji](deployment/SEOhost.md) oraz [listy kontrolnej](RELEASE-1.4.0-COMPLETE.md). Pakiet lokalny zawiera portret autora. GitHub Actions buduje wariant z inicjałami. Oba obsługują koszyk Naffy. Poniższe notatki historyczne dotyczą wcześniejszych wdrożeń.
 
 # Publikacja strony sprzedażowej i podłączenie płatności (Netlify + Naffy / Easycart)
 

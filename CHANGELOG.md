@@ -41,3 +41,11 @@ Osadzony Noto Sans i test renderowania 36 polskich glifów oraz obu stron PDF; n
 - Powiększenie, przewijanie oraz otwieranie strony demonstracyjnej w osobnej karcie.
 - Fonty na serwerze strony, opcjonalne dane kontaktowe i opis analityki osobny od prywatności w Naffy.
 - Nowe kontrole telefonu, podglądu, spisu, prywatności i kontaktu. Zależności ustalone w package-lock.json.
+
+# 1.4.0
+
+- Logo CV, granatowo-turkusowa paleta i przełączanie okładki oraz wzoru CV na pierwszym ekranie.
+- Pasek zawartości pakietu, wyróżnione liczby w przykładach przed i po, uproszczona stopka i prezentacja pakietu przy cenie.
+- Galeria pięciu profili z obsługą klawiatury, telefonu i widokiem bez JavaScript. Jeden wzór z e-booka i cztery oznaczone przykłady treści.
+- Wariant publiczny z inicjałami i lokalny ze zdjęciem spoza repozytorium.
+- Testy galerii, podglądów i wariantu publicznego. Zachowano cenę, adres koszyka i ukryte pola kontaktowe.
