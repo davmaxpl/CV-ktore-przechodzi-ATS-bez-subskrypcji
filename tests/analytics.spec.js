@@ -67,7 +67,9 @@ test("pasek w obu motywach, rozwinięcie szczegółów i ustawienia",async({page
  await page.setViewportSize({width:390,height:844});await page.goto("/");
  const panel=page.locator("#analyticsConsent"),details=panel.locator("details");
  for(const theme of ["light","dark"]){
+  await page.locator("#menuToggle").click();
   await page.locator('[data-theme-choice="'+theme+'"]').click();
+  await page.keyboard.press("Escape");
   await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
   await details.locator("summary").click();await expect(details).toHaveAttribute("open","");
   const p=await panel.boundingBox(),c=await page.locator("#siteContent").boundingBox();
@@ -186,4 +188,32 @@ test("regresja: bezpośrednia kotwica w nowym dokumencie i po przywróceniu hist
   await expect(page.locator("#checklista")).toBeInViewport();
   expect(urls).toEqual([]);expect(await entries(page)).toEqual([]);
  }
+});
+
+test("dodatkowe przyciski korzystają z konfiguracji i mierzą wyłącznie kliknięcia po zgodzie",async({page})=>{
+  await mock(page);
+  await page.setViewportSize({width:390,height:844});
+  await page.route("**/config.js",async route=>{
+    const response=await route.fetch();
+    const body=await response.text();
+    await route.fulfill({response,body:body+'\nObject.assign(window.EBOOK_CONFIG, {priceText:"39 zł",checkoutUrl:"https://www.naffy.io/test/koszyk"});'});
+  });
+  await page.goto("/");
+  const buttons=page.locator("[data-quick-buy]");
+  await expect(buttons).toHaveCount(2);
+  for(const button of await buttons.all()) {
+    await expect(button).toHaveAttribute("href","https://www.naffy.io/test/koszyk");
+    await expect(button).toContainText("39 zł");
+  }
+  const trial=()=>buttons.evaluateAll(links=>links.forEach(link=>{
+    link.addEventListener("click",event=>event.preventDefault(),{once:true});
+    link.click();
+  }));
+  await trial();
+  expect(await entries(page)).toEqual([]);
+  await page.locator('[data-analytics-choice="allow"]').click();
+  await trial();
+  const events=(await entries(page)).filter(e=>e[0]==="event").map(e=>e[1]);
+  expect(events.filter(name=>name==="buy_click")).toHaveLength(2);
+  expect(events).not.toContain("purchase");
 });

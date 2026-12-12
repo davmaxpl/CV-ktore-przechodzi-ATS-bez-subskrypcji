@@ -1,4 +1,4 @@
-# Skuteczne CV v1.3.2: GA4
+# Skuteczne CV 1.5.0 · GA4
 
 Identyfikator G-97DPZ2VWJG. Pomiar tylko na produkcyjnym HTTPS po zgodzie. Podglądy Netlify nie mierzą, localhost używa fikcyjnego ID. Wycofanie zgody w stopce.
 
@@ -8,6 +8,9 @@ Identyfikator G-97DPZ2VWJG. Pomiar tylko na produkcyjnym HTTPS po zgodzie. Podgl
 3. W GA4 możesz oznaczyć buy_click jako kluczowe zdarzenie zainteresowania. Nie oznaczaj jako purchase; sprzedaż sprawdzaj w Naffy.
 
 ## Zdarzenia
+
+Od wersji 1.5.0 zdarzenie `buy_click` obejmuje również przyciski zakupu w czytniku i na pasku mobilnym. Wszystkie cztery miejsca podlegają temu samemu ustawieniu zgody. Rzeczywiste zamówienia sprawdzaj w Naffy.
+
 page_view (odsłona), article_view (otwarcie artykułu), checklist_download (kliknięcie pobrania PDF), buy_click (kliknięcie do Naffy), scroll_90 (90% długości strony).
 
 UTM: facebook, linkedin, instagram, youtube, tiktok, newsletter, google; organic_social, organic, email, referral; checklista_ats, ebook_cv, poradnik_cv, skuteczne_cv; post_1, short_1, karuzela_1 itd. Kod filtruje parametry page_location. Nie umieszczaj danych osobowych w URL. Sprawdź rzeczywiste parametry Google.

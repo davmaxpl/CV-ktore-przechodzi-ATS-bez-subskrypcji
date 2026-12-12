@@ -20,7 +20,7 @@
     const text = (selector, value) => {
       if (typeof value === "string" && value.trim()) all(selector).forEach(el => { el.textContent = value; });
     };
-    text("[data-price-inline], [data-price-main]", cfg.priceText);
+    text("[data-price-inline], [data-price-main], [data-quick-price]", cfg.priceText);
     text("[data-price-note]", cfg.priceNote);
     text("[data-provider-label]", cfg.paymentProviderLabel);
     text("[data-brand-name]", cfg.brandName);
@@ -58,6 +58,12 @@
         el.setAttribute("aria-disabled", "true");
       }
     });
+    // Dodatkowe przyciski dziedziczą zweryfikowany adres z głównej oferty.
+    const checkout = trustedUrl(one(".hero [data-buy-btn]")?.getAttribute("href"));
+    all("[data-quick-buy]").forEach(link => {
+      if (checkout) link.href = checkout;
+      else link.hidden = true;
+    });
   }
   function initNavigation() {
     const header = one("#siteHeader"), toggle = one("#menuToggle"), nav = one("#navLinks");
@@ -72,15 +78,38 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
     }
-    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    toggle.addEventListener("click", event => {
+      const open = !nav.classList.contains("open");
+      setOpen(open);
+      if (open && event.detail === 0) one("a", nav)?.focus({preventScroll:true});
+    });
     all("a", nav).forEach(link => link.addEventListener("click", () => setOpen(false)));
+    const closeOutside = event => {
+      if (nav.classList.contains("open") && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && nav.classList.contains("open")) { setOpen(false); toggle.focus(); }
     });
     const media = window.matchMedia("(max-width: 720px)");
-    const reset = () => setOpen(false);
-    if (media.addEventListener) media.addEventListener("change", reset);
-    else if (media.addListener) media.addListener(reset);
+    const themes = one(".theme-switcher", header);
+    const slot = document.createElement("li");
+    slot.className = "menu-themes";
+    function layout() {
+      setOpen(false);
+      if (!themes) return;
+      if (media.matches) {
+        slot.append(themes);
+        nav.append(slot);
+      } else {
+        toggle.before(themes);
+        slot.remove();
+      }
+    }
+    layout();
+    if (media.addEventListener) media.addEventListener("change", layout);
+    else if (media.addListener) media.addListener(layout);
     root.classList.add("menu-ready");
   }
   function initExamples() {
@@ -145,32 +174,99 @@
     select(0);
     list.classList.add("interactive");
   }
+  function initMobileBuy() {
+    const bar = one("#mobileBuy"), hero = one(".hero-grid"), offer = one("#oferta");
+    const header = one("#siteHeader"), footer = one(".site-footer"), menu = one("#menuToggle");
+    if (!bar || !hero || !offer || !header || !footer || !one("[data-quick-buy][href]", bar)) return;
+    const mobile = window.matchMedia("(max-width: 720px)");
+    let queued = false;
+    function update() {
+      queued = false;
+      if (!mobile.matches || document.body.classList.contains("consent-docked") ||
+          document.body.classList.contains("modal-open") || menu?.getAttribute("aria-expanded") === "true") {
+        bar.hidden = true;
+        return;
+      }
+      const top = header.getBoundingClientRect().bottom;
+      const rect = offer.getBoundingClientRect();
+      bar.hidden = hero.getBoundingClientRect().bottom > top ||
+        (rect.top < innerHeight && rect.bottom > top) || footer.getBoundingClientRect().top < innerHeight;
+    }
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    }
+    window.addEventListener("scroll", schedule, {passive:true});
+    window.addEventListener("resize", schedule, {passive:true});
+    window.addEventListener("pageshow", schedule);
+    const changes = new MutationObserver(update);
+    changes.observe(document.body, {attributeFilter:["class"]});
+    if (menu) changes.observe(menu, {attributeFilter:["aria-expanded"]});
+    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(one("#siteContent"));
+    update();
+  }
   function initPreview() {
     const modal = one("#lightboxModal"), image = one("#lightboxImg"), title = one("#lightboxTitle");
     if (!modal || !image || typeof modal.showModal !== "function") return;
     const zoom = one("#zoom", modal), viewport = one(".viewer-scroll", modal);
-    const openPage = one("#open-page", modal);
-    let previousFocus;
+    const openPage = one("#open-page", modal), counter = one("#pageCount", modal);
+    // Jedna pozycja na dokument, niezależnie od liczby odnośników na stronie.
+    const pages = all(".book-stack .cover, [data-preview-src]");
+    if (!pages.length) return;
+    const hint = one("[data-reader-hint]");
+    if (hint) hint.hidden = false;
+    let previousFocus, touch, current = 0;
     function scale(enlarged) {
+      touch = null;
       viewport.classList.toggle("zoomed", enlarged);
       zoom.setAttribute("aria-pressed", String(enlarged));
       zoom.textContent = enlarged ? "Pomniejsz" : "Powiększ";
       viewport.scrollTo(0, 0);
     }
+    function show(index) {
+      current = (index + pages.length) % pages.length;
+      const link = pages[current];
+      const path = link.getAttribute("data-preview-src") || link.getAttribute("href");
+      scale(false);
+      image.src = path;
+      openPage.href = path;
+      image.alt = one("img", link).alt;
+      title.textContent = link.dataset.previewTitle;
+      counter.textContent = (current + 1) + " z " + pages.length;
+    }
     zoom.addEventListener("click", () => scale(!viewport.classList.contains("zoomed")));
+    all("[data-page-step]", modal).forEach(button => {
+      button.addEventListener("click", () => show(current + Number(button.dataset.pageStep)));
+    });
+    modal.addEventListener("keydown", event => {
+      if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || viewport.classList.contains("zoomed")) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    viewport.addEventListener("touchstart", event => {
+      touch = event.touches.length === 1 && !viewport.classList.contains("zoomed") ? event.touches[0] : null;
+    }, {passive:true});
+    viewport.addEventListener("touchcancel", () => { touch = null; });
+    viewport.addEventListener("touchend", event => {
+      const start = touch;
+      touch = null;
+      if (!start || event.touches.length || !event.changedTouches.length) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+    }, {passive:true});
     all("[data-preview-src], [data-product-preview]").forEach(link => {
+      const index = pages.findIndex(page => page.href === link.href);
+      if (index < 0) return;
+      link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        const path = link.getAttribute("data-preview-src") || link.getAttribute("href");
-        if (!path) return;
-        image.src = path;
-        openPage.href = path;
-        image.alt = one("img", link)?.alt || link.dataset.previewTitle || "Podgląd strony";
-        if (title) title.textContent = link.getAttribute("data-preview-title") || "Podgląd strony";
         previousFocus = link;
+        show(index);
         try {
           modal.showModal();
-          scale(false);
           event.preventDefault();
           document.body.classList.add("modal-open");
           one("[data-close-modal]", modal)?.focus();
@@ -181,7 +277,7 @@
     modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
     modal.addEventListener("close", () => {
       document.body.classList.remove("modal-open");
-      previousFocus?.focus();
+      previousFocus?.focus({preventScroll:true});
     });
   }
   function initFaq() {
@@ -245,5 +341,5 @@
     apply(pref);
     root.classList.add("theme-ready");
   }
-  [initConfig, initNavigation, initExamples, initBook, initTemplates, initPreview, initFaq, initTheme, initReveal].forEach(safely);
+  [initConfig, initNavigation, initMobileBuy, initExamples, initBook, initTemplates, initPreview, initFaq, initTheme, initReveal].forEach(safely);
 })();

@@ -115,7 +115,7 @@ const initial=read();if(initial==="allow")start();else{clearCookies();setPanel(i
 if(!panel.hidden&&location.hash)alignFragment();
 window.addEventListener("storage",e=>{if(e.key===key||e.key===null){if(loaded&&read()!=="allow"){disable();location.reload();}else if(read()==="allow"){dismiss();start();}else setPanel(read()!=="deny");}});
 document.addEventListener("visibilitychange",()=>{if(loaded&&read()!=="allow"){disable();location.reload();}});
-document.addEventListener("click",e=>{const a=e.target.closest?.("a");if(!a)return;if(a.hasAttribute("data-checklist-download"))emit("checklist_download",{file_name:"checklista-ats.pdf"});if(a.hasAttribute("data-buy-btn"))emit("buy_click",{payment_provider:"naffy"});},{capture:true});
+document.addEventListener("click",e=>{const a=e.target.closest?.("a");if(!a)return;if(a.hasAttribute("data-checklist-download"))emit("checklist_download",{file_name:"checklista-ats.pdf"});if(a.matches("[data-buy-btn],[data-quick-buy]"))emit("buy_click",{payment_provider:"naffy"});},{capture:true});
 function scrollProgress(){const docked=document.body.classList.contains("consent-docked");const h=docked?content.scrollHeight:document.documentElement.scrollHeight;const height=docked?content.clientHeight:innerHeight;const y=docked?content.scrollTop:scrollY;if(active&&!scrolled&&read()==="allow"&&h>height&&(y+height)/h>=.9){scrolled=true;emit("scroll_90");}}
 window.addEventListener("scroll",scrollProgress,{passive:true});
 content.addEventListener("scroll",scrollProgress,{passive:true});

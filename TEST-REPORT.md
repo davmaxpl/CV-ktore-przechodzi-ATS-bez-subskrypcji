@@ -90,3 +90,11 @@ Oczekiwany zakres obejmuje 17 kontroli statycznych, wyrenderowanie obu stron PDF
 Zakres obejmuje 19 kontroli statycznych, dwie strony PDF i 36 glifów oraz 30 scenariuszy w każdym z trzech silników. Dodatkowe przypadki obejmują zmianę kolejności dokumentów, otwieranie właściwego obrazu, galerię z klawiaturą i działanie bez JavaScript.
 
 GitHub Actions sprawdza standardową kompilację z inicjałami. Wynik dla danego commitu znajduje się w raporcie CI. W celu sprawdzenia lokalnej paczki po testach statycznych i PDF wykonaj `npm run build:local` i uruchom testy przeglądarkowe. Porównaj pliki z publicznym wynikiem budowania, sprawdź odnośnik do obrazu i brak metadanych w WebP. Nie udostępniaj raportów z portretem w repozytorium.
+
+# Weryfikacja 1.5.0
+
+Zakres obejmuje 21 kontroli statycznych, dwie strony PDF z 36 sprawdzanymi glifami oraz 36 scenariuszy w każdym z trzech silników przeglądarkowych. Wynik publicznej kompilacji dla danego commitu jest w GitHub Actions.
+
+Nowe testy sprawdzają ukrywanie paska zakupu, przenoszenie wyboru motywu po zmianie szerokości, pięć widoków czytnika, gesty, nawigację, powiększenie, dostępność oraz zmianę ceny i adresu koszyka. Testy analityki używają lokalnego identyfikatora oraz atrapy skryptu Google. Nie realizują transakcji.
+
+Przy lokalnym sprawdzaniu wersji z portretem zbuduj ją przez `npm run build:local`. Porównaj pliki z wynikiem `npm run build` i zachowaj raporty zawierające portret poza repozytorium.

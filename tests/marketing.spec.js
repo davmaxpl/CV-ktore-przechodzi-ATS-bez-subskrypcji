@@ -35,7 +35,9 @@ test("nowe artykuły: oba motywy, kontrast i szerokość",async({page})=>{
   for(const slug of ["cv-przyjazne-ats","dopasowanie-cv"]){
     await page.goto("/poradnik/"+slug+"/");
     for(const theme of ["light","dark"]){
+      await page.locator("#menuToggle").click();
       await page.locator('[data-theme-choice="'+theme+'"]').click();
+      await page.keyboard.press("Escape");
       await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
       const results=await new AxeBuilder({page}).analyze();

@@ -49,3 +49,11 @@ Osadzony Noto Sans i test renderowania 36 polskich glifów oraz obu stron PDF; n
 - Galeria pięciu profili z obsługą klawiatury, telefonu i widokiem bez JavaScript. Jeden wzór z e-booka i cztery oznaczone przykłady treści.
 - Wariant publiczny z inicjałami i lokalny ze zdjęciem spoza repozytorium.
 - Testy galerii, podglądów i wariantu publicznego. Zachowano cenę, adres koszyka i ukryte pola kontaktowe.
+
+# 1.5.0
+
+- Większa okładka na telefonie, odnośniki do planu i oferty oraz zmiana motywu w menu mobilnym.
+- Pasek zakupu po przewinięciu pierwszego ekranu. Nie konkuruje z komunikatem cookies, menu, czytnikiem, sekcją zakupu ani stopką.
+- Jeden czytnik okładki i czterech stron z licznikiem, powiększaniem, nawigacją dotykową, klawiaturą i przyciskiem zakupu.
+- Pięcioetapowy plan na 90 minut z przykładowymi przedziałami czasowymi.
+- Testy układu mobilnego, widoczności paska, zmiany stron i obsługi zgody na analitykę. Zachowano wariant lokalny z portretem i publiczny z inicjałami.

@@ -174,3 +174,17 @@ test("Galeria rozróżnia oryginalną stronę i przykłady treści",()=>{
   assert.equal(gallery.match(/Przykład treści · dane ilustracyjne/g).length,4);
   assert.match(gallery,/href="assets\/img\/demo-szablon.jpg"/);
 });
+
+test("Przykładowy plan ma pięć kolejnych etapów od 0 do 90 min",()=>{
+  const plan=html.match(/<ol class="plan"[\s\S]*?<\/ol>/)[0];
+  const ranges=[...plan.matchAll(/class="plan-time">(\d+)–(\d+) min</g)].map(m=>[+m[1],+m[2]]);
+  assert.deepEqual(ranges,[[0,15],[15,45],[45,65],[65,80],[80,90]]);
+  assert.match(html,/Przykładowy podział czasu/);
+});
+
+test("Szybki zakup pobiera cenę i adres z tych samych ustawień co główna oferta",()=>{
+  const links=[...html.matchAll(/<a\b[^>]*\bdata-quick-buy[^>]*>/g)];
+  assert.equal(links.length,2);
+  for(const [link] of links) assert.doesNotMatch(link,/href=/);
+  assert.equal(html.split('data-quick-price>'+cfg.priceText+'<').length-1,2);
+});
