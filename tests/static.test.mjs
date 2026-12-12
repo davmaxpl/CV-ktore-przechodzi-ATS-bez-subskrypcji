@@ -143,3 +143,21 @@ test("Metadane społecznościowe, favicon i nagłówki stopki",async()=>{
   assert.doesNotMatch(h.match(/<footer[\s\S]*?<\/footer>/)[0],/<h4\b/);
  }
 });
+
+test("Przy pierwszej wizycie fonty mają lokalne adresy",async()=>{
+  for (const path of ["index.html","poradnik/cv-przyjazne-ats/index.html","poradnik/dopasowanie-cv/index.html"]) {
+    const source=await readFile(path,"utf8");
+    assert.doesNotMatch(source,/fonts\.(googleapis|gstatic)\.com/);
+    assert.match(source,/assets\/fonts\/latin\.woff2/);
+  }
+  assert.match(css,/assets\/fonts\/latin-ext\.woff2/);
+});
+
+test("Przykłady, zawartość i autor są dostępne w HTML bez skryptów",()=>{
+  assert.equal([...html.matchAll(/class="example"/g)].length,3);
+  assert.equal([...html.matchAll(/<dt>/g)].length,5);
+  assert.match(html,/id="autor"/);
+  assert.match(html,/id="prywatnosc"/);
+  assert.match(html,/Działalność nierejestrowana/);
+  assert.doesNotMatch(html,/gwarancji etatu|test 7 sekund|80 pozostałych/);
+});

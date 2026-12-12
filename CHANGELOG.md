@@ -33,3 +33,11 @@ Ultrakompaktowy pasek cookies z krótkim komunikatem, szczegółami i równorzę
 ## v1.3.3 (kandydat naprawczy)
 
 Osadzony Noto Sans i test renderowania 36 polskich glifów oraz obu stron PDF; naprawa blokady przewijania i kotwic w trybie paska cookies; favicon SVG/ICO, metadane Open Graph i miniatura z okładki; nagłówki H2 stopki i kolory przycisków zgodne z motywem; aktualizacja instrukcji publikacji. Bez zmian identyfikatora GA4, ustawień sprzedawcy, linków sprzedaży, produkcji i main. Ostateczne wyniki: GitHub Actions dla aktualnego commitu.
+
+## 1.3.4 · 12 grudnia 2026
+
+- Zakup za 49 zł na pierwszym ekranie i trzy przykłady z rozdziału 4.
+- Krótsza oferta, spis treści w kolejności czytania, wskazówki do pięciu szablonów i informacje o autorze.
+- Powiększenie, przewijanie oraz otwieranie strony demonstracyjnej w osobnej karcie.
+- Fonty na serwerze strony, opcjonalne dane kontaktowe i opis analityki osobny od prywatności w Naffy.
+- Nowe kontrole telefonu, podglądu, spisu, prywatności i kontaktu. Zależności ustalone w package-lock.json.

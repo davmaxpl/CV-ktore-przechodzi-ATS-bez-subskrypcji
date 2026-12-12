@@ -1,4 +1,4 @@
-/** Skuteczne CV v1.1: niezależne moduły i bezpieczne zachowanie awaryjne. */
+/** Skuteczne CV. Treść, linki i zakup działają także bez JavaScript. */
 (function () {
   "use strict";
   const cfg = window.EBOOK_CONFIG || {};
@@ -29,6 +29,15 @@
       all(selector).forEach(el => {
         if (typeof value === "string" && value.trim()) { el.textContent = value; el.hidden = false; }
         else el.hidden = true;
+      });
+    }
+    const phone = typeof cfg.contactPhone === "string" ? cfg.contactPhone.trim() : "";
+    const digits = phone.replace(/[\s()-]/g, "");
+    if (/^\+?[0-9]{7,15}$/.test(digits)) {
+      all("[data-seller-phone]").forEach(link => {
+        link.textContent = phone;
+        link.href = "tel:" + digits;
+        link.parentElement.hidden = false;
       });
     }
     if (typeof cfg.contactEmail === "string" && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(cfg.contactEmail)) {
@@ -74,21 +83,48 @@
     else if (media.addListener) media.addListener(reset);
     root.classList.add("menu-ready");
   }
+  function initExamples() {
+    const examples = all("#examples-list .example");
+    const controls = one(".stepper");
+    if (!controls || examples.length < 2) return;
+    let active = 0;
+    function show(index) {
+      active = (index + examples.length) % examples.length;
+      examples.forEach((item, i) => { item.hidden = i !== active; });
+      one("#position", controls).textContent = (active + 1) + " / " + examples.length;
+    }
+    all("[data-step]", controls).forEach(btn =>
+      btn.addEventListener("click", () => show(active + Number(btn.dataset.step)))
+    );
+    show(0);
+    controls.hidden = false;
+  }
   function initPreview() {
     const modal = one("#lightboxModal"), image = one("#lightboxImg"), title = one("#lightboxTitle");
     if (!modal || !image || typeof modal.showModal !== "function") return;
+    const zoom = one("#zoom", modal), viewport = one(".viewer-scroll", modal);
+    const openPage = one("#open-page", modal);
     let previousFocus;
+    function scale(enlarged) {
+      viewport.classList.toggle("zoomed", enlarged);
+      zoom.setAttribute("aria-pressed", String(enlarged));
+      zoom.textContent = enlarged ? "Pomniejsz" : "Powiększ";
+      viewport.scrollTo(0, 0);
+    }
+    zoom.addEventListener("click", () => scale(!viewport.classList.contains("zoomed")));
     all("[data-preview-src]").forEach(link => {
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
         const path = link.getAttribute("data-preview-src");
         if (!path) return;
         image.src = path;
+        openPage.href = path;
         image.alt = one("img", link)?.alt || "Podgląd strony";
         if (title) title.textContent = link.getAttribute("data-preview-title") || "Podgląd strony";
         previousFocus = link;
         try {
           modal.showModal();
+          scale(false);
           event.preventDefault();
           document.body.classList.add("modal-open");
           one("[data-close-modal]", modal)?.focus();
@@ -163,5 +199,5 @@
     apply(pref);
     root.classList.add("theme-ready");
   }
-  [initConfig, initNavigation, initPreview, initFaq, initTheme, initReveal].forEach(safely);
+  [initConfig, initNavigation, initExamples, initPreview, initFaq, initTheme, initReveal].forEach(safely);
 })();

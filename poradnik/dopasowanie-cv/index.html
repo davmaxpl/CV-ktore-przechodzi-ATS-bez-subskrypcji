@@ -6,9 +6,7 @@
   <title>Jak dopasować CV do oferty w 15 minut? | Skuteczne CV</title>
   <meta name="description" content="Praktyczny plan trzech pięciominutowych etapów dopasowania CV do ogłoszenia, bez wymyślania doświadczenia.">
   <link rel="canonical" href="https://skutecznecv.davmax.pl/poradnik/dopasowanie-cv/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -31,11 +29,11 @@
       <a class="brand" href="/#top" data-brand-name>Skuteczne CV</a>
 
       <nav aria-label="Nawigacja główna">
-        <ul class="nav-links" id="navLinks"><li><a href="/#checklista">Checklista ATS</a></li><li><a href="/#poradnik">Poradnik</a></li><li><a href="/#oferta">Oferta</a></li></ul>
+        <ul class="nav-links" id="navLinks"><li><a href="/#checklista">Checklista ATS</a></li><li><a href="/#poradnik">Poradnik</a></li><li><a href="/#podglad">Podgląd</a></li></ul>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="/#oferta">Kup teraz</a>
+        <a class="btn btn-primary btn-sm" href="/#oferta">Oferta</a>
         <div class="theme-switcher" role="radiogroup" aria-label="Tryb wyświetlania strony">
           <button class="theme-btn" type="button" role="radio" aria-checked="true" data-theme-choice="auto" data-tooltip="Tryb automatyczny" aria-label="Tryb automatyczny">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
@@ -85,7 +83,7 @@
           </p>
           <ul class="u-v11-5">
             <li><a href="/#w-srodku">Spis treści i zawartość</a></li>
-            <li><a href="/#podglad">Podgląd stron demo</a></li>
+            <li><a href="/#podglad">Podgląd e-booka</a></li>
             <li><a href="/#oferta">Oferta i zakup</a></li>
             <li><a href="/#checklista">Darmowa checklista ATS</a></li>
             <li><a href="/#poradnik">Poradnik</a></li>
@@ -97,7 +95,7 @@
 <button type="button" class="analytics-settings" data-analytics-settings hidden>Ustawienia prywatności i cookies</button>
           <ul>
             <li><a href="https://www.naffy.io/davmaxdesign/terms" target="_blank" rel="noopener noreferrer" data-link-terms>Regulamin sprzedawcy</a></li>
-            <li><a href="https://www.naffy.io/davmaxdesign/privacy" target="_blank" rel="noopener noreferrer" data-link-privacy>Polityka prywatności i RODO</a></li>
+            <li><a href="https://www.naffy.io/davmaxdesign/privacy" target="_blank" rel="noopener noreferrer" data-link-privacy>Prywatność przy zakupie w Naffy</a></li>
             <li><a href="https://www.naffy.io/davmaxdesign/terms" target="_blank" rel="noopener noreferrer" data-link-consumer>Prawa konsumenta i zwroty treści cyfrowych</a></li>
           </ul>
           <p class="u-v11-6">
@@ -109,13 +107,27 @@
           <h2>Dane sprzedawcy i kontakt</h2>
           <div class="footer-seller-card">
             <p class="u-v11-7"><strong data-seller-name class="u-v11-8">Dawid Ślusarczyk DAVMAX</strong></p>
+            <p>Działalność nierejestrowana</p>
             <p data-seller-tax class="u-v11-9" hidden></p>
             <p data-seller-address class="u-v11-10" hidden></p>
-            <p class="u-v11-11">Kontakt: <a href="mailto:kontakt@davmax.pl" data-seller-email>kontakt@davmax.pl</a></p>
+            <p hidden>Telefon <a data-seller-phone></a></p>
+            <p class="u-v11-11">E-mail <a href="mailto:kontakt@davmax.pl" data-seller-email>kontakt@davmax.pl</a></p>
           </div>
         </div>
       </div>
 
+      <div class="footer-col">
+        <details class="privacy" id="prywatnosc">
+          <summary>Prywatność na stronie Skuteczne CV i Google Analytics</summary>
+          <p>Administratorem danych na skutecznecv.davmax.pl jest <span data-seller-name>Dawid Ślusarczyk DAVMAX</span>. W sprawach prywatności napisz na <a href="mailto:kontakt@davmax.pl" data-seller-email>kontakt@davmax.pl</a>.</p>
+          <p>Serwer SEOhost obsługuje zapytania przeglądarki, w tym adres IP, czas i adres żądanej strony. Dane techniczne służą wyświetlaniu i ochronie witryny na podstawie uzasadnionego interesu administratora (art. 6 ust. 1 lit. f RODO). Okres przechowywania logów zależy od konfiguracji hostingu i czasu potrzebnego na wyjaśnienie ewentualnych incydentów.</p>
+          <p>Przeglądarka zapamiętuje wybrany motyw do zmiany ustawienia lub usunięcia danych strony. Decyzję o analityce zapisujemy lokalnie na 180 dni. Możesz odmówić i nadal korzystać z poradników, pobrać checklistę oraz kupić pakiet.</p>
+          <p>Dopiero po Twojej zgodzie (art. 6 ust. 1 lit. a RODO) włączamy Google Analytics 4. Mierzymy odsłony, źródła odwiedzin, przewijanie, kliknięcia pobierania oraz przejścia do Naffy. Google Ireland Limited może przetwarzać identyfikatory cookies, informacje o urządzeniu, przybliżoną lokalizację i aktywność. Nie używamy tych danych do personalizacji reklam.</p>
+          <p>Własne cookies analityczne mają ważność do 180 dni. Okres przechowywania danych o użytkownikach i zdarzeniach w GA4 zależy od <a href="https://support.google.com/analytics/answer/7667196?hl=pl">ustawień usługi</a>. Zbiorcze raporty mogą być dostępne dłużej. Google może przetwarzać dane poza EOG zgodnie z <a href="https://policies.google.com/privacy/frameworks?hl=pl">zasadami przekazywania danych</a>.</p>
+          <p>Zgodę możesz wycofać w każdej chwili. W stopce otwórz „Ustawienia prywatności i cookies” i wybierz „Odrzuć”. Wycofanie zgody nie wpływa na zgodność z prawem wcześniejszego przetwarzania. Możesz żądać dostępu, sprostowania, usunięcia i ograniczenia przetwarzania danych, a w odpowiednich przypadkach także ich przeniesienia lub wnieść sprzeciw. Masz prawo złożyć skargę do Prezesa UODO.</p>
+          <p>Zamówienia i płatności odbywają się na osobnej stronie. Sprawdź <a href="https://www.naffy.io/davmaxdesign/privacy" data-link-privacy>zasady prywatności przy zakupie w Naffy</a>.</p>
+        </details>
+      </div>
       <div class="footer-bottom">
         <span>© 2026/2027 <span data-seller-name-inline>Dawid Ślusarczyk DAVMAX</span>. Wszelkie prawa zastrzeżone.</span>
         <span>Strona sprzedażowa produktu cyfrowego • Dostawa przez Naffy</span>
@@ -128,7 +140,7 @@
     <div class="analytics-copy">
       <h2 class="sr-only" id="analyticsTitle">Pliki cookies i prywatność</h2>
       <p id="analyticsMessage">Za Twoją zgodą używamy cookies analitycznych Google Analytics do pomiaru ruchu.</p>
-      <details class="analytics-details"><summary aria-label="Szczegóły dotyczące cookies">Szczegóły</summary><p>Cookies analityczne Google Analytics służą do mierzenia odwiedzin, źródeł ruchu i kliknięć. Odmowa nie ogranicza dostępu do materiałów ani zakupu. Administrator witryny: DAVMAX (kontakt@davmax.pl). Dane techniczne, identyfikatory cookies, przybliżona lokalizacja, źródła ruchu i aktywność na stronie mogą być przetwarzane przez Google Analytics (Google Ireland Limited), także poza EOG. Podstawa pomiaru to dobrowolna zgoda. Funkcje reklamowe są wyłączone w kodzie. Ustawienie zgody oraz własne cookies analityczne mają okres ważności do 180 dni. W sprawie praw dostępu, usunięcia, ograniczenia i wycofania zgody skontaktuj się z administratorem; masz też prawo skargi do Prezesa UODO. Więcej: <a href="https://policies.google.com/privacy?hl=pl" rel="noopener noreferrer">Prywatność Google</a>. Zakup obsługuje odrębna platforma Naffy. Ustawienia możesz zmienić w stopce strony.</p></details>
+      <details class="analytics-details"><summary aria-label="Szczegóły dotyczące cookies">Szczegóły</summary><p>Cookies analityczne Google Analytics służą do mierzenia odwiedzin, źródeł ruchu i kliknięć. Odmowa nie ogranicza dostępu do materiałów ani zakupu. Administratorem witryny jest Dawid Ślusarczyk DAVMAX (kontakt@davmax.pl). Dane techniczne, identyfikatory cookies, przybliżona lokalizacja, źródła ruchu i aktywność na stronie mogą być przetwarzane przez Google Analytics (Google Ireland Limited), także poza EOG. Podstawa pomiaru to dobrowolna zgoda. Funkcje reklamowe są wyłączone w kodzie. Ustawienie zgody oraz własne cookies analityczne mają okres ważności do 180 dni. W sprawie praw dostępu, usunięcia, ograniczenia i wycofania zgody skontaktuj się z administratorem; masz też prawo skargi do Prezesa UODO. Więcej: <a href="https://policies.google.com/privacy?hl=pl" rel="noopener noreferrer">Prywatność Google</a>. Zakup obsługuje odrębna platforma Naffy. Ustawienia możesz zmienić w stopce strony.</p></details>
     </div>
     <div class="analytics-actions"><button type="button" class="analytics-choice" data-analytics-choice="deny" aria-label="Odrzuć cookies analityczne">Odrzuć</button><button type="button" class="analytics-choice" data-analytics-choice="allow" aria-label="Akceptuj cookies analityczne">Akceptuj</button></div>
     <p id="analyticsStatus" role="status" hidden></p>

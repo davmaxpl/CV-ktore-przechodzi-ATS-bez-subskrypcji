@@ -15,13 +15,15 @@ window.EBOOK_CONFIG = {
 
   // 2. CENA PRODUKTU W ZŁOTYCH
   priceText: "49 zł",
-  priceNote: "Jednorazowa płatność • 0 zł subskrypcji",
+  priceNote: "Jednorazowa płatność bez abonamentu",
 
   // 3. DANE SPRZEDAWCY
   brandName: "Skuteczne CV",
   sellerName: "Dawid Ślusarczyk DAVMAX",
   sellerTaxInfo: "",
+  // Uzupełnij wyłącznie publicznymi danymi sprzedawcy. Puste pola są ukryte.
   sellerAddress: "",
+  contactPhone: "",
   contactEmail: "kontakt@davmax.pl",
 
   // 4. LINKI DO DOKUMENTÓW PRAWNYCH

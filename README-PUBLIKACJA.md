@@ -1,3 +1,5 @@
+> Dla wersji 1.3.4 na SEOhost użyj [instrukcji instalacji](deployment/SEOhost.md) oraz [listy kontrolnej](RELEASE-1.3.4-COMPLETE.md). Wersja ta obsługuje koszyk Naffy. Poniższe notatki historyczne dotyczą wcześniejszych wdrożeń.
+
 # Publikacja strony sprzedażowej i podłączenie płatności (Netlify + Naffy / Easycart)
 
 Główny katalog repozytorium jest całkowicie samodzielną, statyczną stroną sprzedażową gotową do publikacji.

@@ -6,6 +6,12 @@ execFileSync(process.execPath,["scripts/generate-checklist.mjs"],{stdio:"inherit
 const out = "dist";
 await rm(out,{recursive:true,force:true});
 await mkdir(out+"/assets/img",{recursive:true});
+const fonts = "node_modules/@fontsource-variable/plus-jakarta-sans";
+await mkdir(out+"/assets/fonts",{recursive:true});
+for (const subset of ["latin","latin-ext"]) {
+  await copyFile(fonts+"/files/plus-jakarta-sans-"+subset+"-wght-normal.woff2",out+"/assets/fonts/"+subset+".woff2");
+}
+await copyFile(fonts+"/LICENSE",out+"/assets/fonts/OFL.txt");
 for (const name of ["styles.css","app.js","theme.js","config.js","analytics.js","_headers"]) await copyFile(name,out+"/"+name);
 await copyFile("favicon.svg",out+"/favicon.svg");
 const png=await sharp("favicon.svg").resize(64,64).png().toBuffer();
@@ -16,7 +22,7 @@ let html=await readFile("index.html","utf8");
 let total=0;
 const report=[];
 for (const name of (await readdir("assets/img")).sort()) {
-  if (!name.endsWith(".jpg")) continue;
+  if (!name.endsWith(".jpg") || !html.includes("assets/img/"+name)) continue;
   const path="assets/img/"+name;
   const input=await readFile(path);
   const meta=await sharp(input).metadata();
