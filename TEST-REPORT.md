@@ -66,3 +66,21 @@ Kolejny test rasteryzacji wykazał pusty glif ą mimo osadzonego podzbioru. Zmie
 ### Regresja Chromium po commicie 9ac840c
 
 Oba przebiegi CI: 15/15 statycznych, 65/66 Playwright, test PDF (36/36 glifów i render obu stron) zaliczony, npm audit 0. Bezpośrednie wejście /#checklista przesuwało nagłówek i panel o 85 px przy window.scrollY=0. Hipoteza: przewijanie programowe body z overflow:hidden. Wprowadzono overflow:clip na html i body, zerowanie scrollTop/scrollLeft obu elementów oraz test bezpośredniego wejścia z UTM, próby przewijania body i przywrócenia historii. Zachowano wszystkie wcześniejsze testy geometrii i prywatności. Wynik wymaga potwierdzenia w nowym CI.
+
+## 1.3.4 · kontrola przed wydaniem
+
+Pierwszy przebieg lokalny w Chromium przy 390 × 844 px z paskiem cookies dał początek przycisku na ok. 343 px i wysokość strony 7485 px po załadowaniu kroju pisma. Przy 320 × 568 px przycisk również mieścił się w całości w widoku. Rozwinięcie spisu treści zwiększa długość strony. Wyniki dotyczą układu, nie sprzedaży.
+
+Uruchomienie z czystego katalogu wymaga Node 22 lub nowszego, Popplera oraz przeglądarek Playwright.
+
+```sh
+npm ci
+npm test
+npm run test:pdf
+npm run build
+npx playwright install chromium firefox webkit
+npm run test:browser
+npm audit --audit-level=high
+```
+
+Oczekiwany zakres obejmuje 17 kontroli statycznych, wyrenderowanie obu stron PDF i 36 glifów oraz 27 scenariuszy w trzech silnikach. Raport z GitHub Actions dla danego commitu rozstrzyga o wyniku CI. Kliknięcie zakupu nie jest potwierdzeniem płatności. Nie ma transakcji ani danych klientów w testach.
