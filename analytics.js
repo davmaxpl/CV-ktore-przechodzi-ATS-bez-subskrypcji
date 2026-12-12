@@ -23,7 +23,8 @@ function setPanel(open){
 function dismiss(){
  const focused=panel.contains(document.activeElement);
  setPanel(false);status.hidden=true;
- if(focused)(returnFocus||content).focus({preventScroll:true});
+ // Safari nie zawsze ustawia fokus na klikniętym przycisku w panelu.
+ if(returnFocus||focused)(returnFocus||content).focus({preventScroll:true});
  returnFocus=null;
 }
 const key="skutecznecv.analytics.v1",ttl=180*86400000;
